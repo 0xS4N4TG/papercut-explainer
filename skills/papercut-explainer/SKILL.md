@@ -51,6 +51,7 @@ Write the answers as the BRIEF block at the top of `episodes/NN-slug/research/fa
 | 6 | Voice and timing | `papercut-voice` | `script.json`, `voice/voice.json` | `narration/` takes, `public/vo/captions.json`, `src/plan.json` |
 | 7 | Scenes, sound, render | `papercut-build` | `plan.json`, `STORYBOARD.md` | `src/scenes/*`, `tools/cues.json`, `out/*.mp4` |
 | 8 | QA | `papercut-qa` | stills, `STORYBOARD.md` | fixes, the delivery summary |
+| - | Publish (optional, only when asked) | `papercut-publish` | `out/*.mp4`, the caption plan, the HOOK block | `post.txt`, the post, `out/published.jsonl` |
 | 9 | After posting | `papercut-strategy` (autopsy), `papercut-build` (harvest) | platform numbers, the project | `research/analytics/`, library promotions |
 
 ## Project files

@@ -56,4 +56,4 @@ Scrub one scene at 5 fps and check against `../papercut-explainer/references/mot
 
 ## Hand-off
 
-Fixes go back to `papercut-build` (scene or sound) or `papercut-voice` (sync). A clean pass ends the reel: render with `$PAPERCUT_LIB/tools/render.sh` when the user asks.
+Fixes go back to `papercut-build` (scene or sound) or `papercut-voice` (sync). A clean pass ends the reel: render with `$PAPERCUT_LIB/tools/render.sh` when the user asks. To post it, `papercut-publish`, again only when the user asks.
