@@ -169,16 +169,20 @@ def links(body):
             if isinstance(r, dict) and (r.get("post_url") or r.get("url"))}
 
 
-def wait(key, rid, seconds, sleep=time.sleep):
-    """Poll the status until completed or failed. Returns (state, body); state 'processing' if time ran out."""
+def wait(key, rid, seconds, sleep=time.sleep, job=None):
+    """Poll the status until completed or failed. Returns (state, body); state 'processing' if time ran out.
+    If the request_id is not found and the upload answered with a job_id, poll by job_id instead."""
     deadline = time.monotonic() + seconds
     body = {}
     while True:
-        code, body = get_status(key, rid)
+        code, body = get_status(key, rid) if rid is not None else get_status(key, job=job)
         state = (body or {}).get("status")
         if code == 200 and state in DONE:
             return state, body
         if code == 404 or state == "not_found":
+            if rid is not None and job:
+                rid = None  # try the job_id the upload returned
+                continue
             return "not_found", body or {}
         if time.monotonic() >= deadline:
             return "processing", body or {}
@@ -198,7 +202,7 @@ def publish(a, key, video, fields, rid, sleep=time.sleep):
         print(f"Rejected (HTTP {code}), nothing was posted: {msg}")
         return "rejected", resp
     if 200 <= code < 300 and resp is not None:
-        if resp.get("job_id"):
+        if a.schedule and resp.get("job_id"):  # async uploads return a job_id too; only --schedule makes it a scheduled post
             print(f"Scheduled for {resp.get('scheduled_date') or a.schedule}. job_id: {resp['job_id']}")
             return "scheduled", resp
         if resp.get("results") and not resp.get("request_id"):
@@ -207,7 +211,7 @@ def publish(a, key, video, fields, rid, sleep=time.sleep):
         print(f"Accepted. request_id: {rid}")
         if a.wait <= 0:
             return "processing", resp
-        state, st = wait(key, rid, a.wait, sleep)
+        state, st = wait(key, rid, a.wait, sleep, job=resp.get("job_id"))
         report(st)
         if state == "not_found":
             return "unknown", st

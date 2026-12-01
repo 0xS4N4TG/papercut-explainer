@@ -146,6 +146,18 @@ class PublishTest(unittest.TestCase):
         self.assertIn('name="timezone"\r\n\r\nEurope/Madrid\r\n', fake.posts()[0].data.decode("latin-1"))
         self.assertIn("job_id: j1", out)
 
+    def test_async_job_id_is_not_scheduled(self):
+        fake = Fake([Resp(200, {"success": True, "request_id": "x", "job_id": "j9"})],
+                    [http_error(404, {"status": "not_found"}),
+                     Resp(200, {"status": "completed", "results": [{"platform": "tiktok", "success": True, "post_url": "https://t/9"}]})])
+        code, out = self.run_main(["--platforms", "tiktok"], fake)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("Scheduled", out)
+        self.assertIn("request_id=", fake.gets()[0].full_url)
+        self.assertIn("job_id=j9", fake.gets()[1].full_url)
+        self.assertIn("https://t/9", out)
+        self.assertEqual(len(fake.posts()), 1)
+
     def test_4xx_is_rejected_without_status_check(self):
         fake = Fake([http_error(403, {"success": False, "message": "TikTok uploads are not available on the Free plan."})])
         code, out = self.run_main(["--platforms", "tiktok"], fake)
