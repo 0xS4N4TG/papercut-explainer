@@ -9,7 +9,7 @@ Make short vertical explainer reels that look like layered construction paper, w
 This repo is two things that work together:
 
 - **Nine agent skills** (the open `SKILL.md` format, so they load in most coding agents; see [Works with](#works-with)) that run the whole pipeline: strategy, hook, script, storyboard, voice, build, QA, and an installer. Ask for a reel, or run one stage on its own.
-- **A Remotion library** the skills build on: a paper-cut component kit, 24 backdrops, 17 camera moves, 10 scene transitions, film-look layers, 79 sound effects and 8 music beds, plus the scripts that tie them into an episode. A second build path makes the same reel as a [HyperFrames](https://github.com/heygen-com/hyperframes) HTML video, and [Kinetograph](https://github.com/0xS4N4TG/kinetograph) renders either one without a browser (see [Renderers](#renderers)).
+- **A Remotion library** the skills build on: a paper-cut component kit, 32 backdrops, 17 camera moves, 10 scene transitions, film-look layers, 79 sound effects and 8 music beds, plus the scripts that tie them into an episode. A second build path makes the same reel as a [HyperFrames](https://github.com/heygen-com/hyperframes) HTML video, and [Kinetograph](https://github.com/0xS4N4TG/kinetograph) renders either one without a browser (see [Renderers](#renderers)).
 
 You describe the video ("explain this repo in 25 seconds"). The skills research it, write a script on a fixed spoken spine, plan every camera move and cut, make or fake the voiceover, and build the scenes in Remotion or HyperFrames. You review stills and the final cut.
 
@@ -23,7 +23,7 @@ You describe the video ("explain this repo in 25 seconds"). The skills research 
 |---|---|
 | Skills | `papercut-explainer` (router), `papercut-setup`, `papercut-strategy`, `papercut-hook`, `papercut-script`, `papercut-storyboard`, `papercut-voice`, `papercut-build`, `papercut-qa` |
 | Subagent | `papercut-scene`, a scene builder with only file and shell tools, so parallel scene agents start small |
-| Backdrops | 24 paper-diorama sets at 1080×1920 with measured floor lines ([sheet](docs/img/backdrops.jpg)) |
+| Backdrops | 32 paper-diorama sets at 1080×1920 with measured floor lines ([sheet](docs/img/backdrops.jpg)) |
 | Camera | `OrbitCamera` + `Depth`, `SnapZoom`, `Crane`, `CrabTrack`, `DollyZoom`, `RackFocus`, `ForegroundPass`, `PullBack`, `FreezeFrame`, `PovMask`, `TimeRamp`, `DutchTilt`, `TiltShift`, `FocusPulse`, `FocusHunt`, `Handheld`, `CameraPush` |
 | Cuts | `whip`, `zoomThrough`, `pageTurn`, `tearAway`, `tapePull`, `stampCut`, `infiniteZoom`, `popUpBook`, `keyhole`, `burnAway`, chained with `CutSeries` |
 | Film look | gate weave and flicker, moving felt fibre, lens dirt, lamp flicker, halftone, graph paper |
@@ -35,7 +35,7 @@ You describe the video ("explain this repo in 25 seconds"). The skills research 
 
 Each camera move and cut, with its props and when to use it, is in [`library/papercut/CATALOG.md`](library/papercut/CATALOG.md) (sections `paper/camera.tsx` and `paper/transitions.tsx`).
 
-![The 24 backdrops](docs/img/backdrops.jpg)
+![The 32 backdrops](docs/img/backdrops.jpg)
 
 ## Install
 
@@ -257,7 +257,7 @@ Cloning a voice needs a reference clip you have the right to use.
 ## Customising
 
 - **Palette and mascot.** `library/papercut/kit/tokens.ts` holds the colour roles; `hero`/`heroLo` is the critter colour. `Critter` takes colour, accessory (cap, headset, monocle…), expression and a name pill. Per-series overrides go in an episode's own `src/theme.ts`; never edit the synced `src/lib/` copy in a project.
-- **Backdrops.** Drop a 1080×1920 JPEG into `library/papercut/public/bg/backdrops/`, add its name, `floorY`, mood and `bestFor` to `backdrops.json`, then run `python3 library/tools/catalog.py`. Image prompts are in `skills/papercut-explainer/references/asset-prompts.md`; the code-drawn ones are in `library/papercut/backdrops-src/`.
+- **Backdrops.** Drop a 1080×1920 JPEG into `library/papercut/public/bg/backdrops/`, add its name, `floorY`, mood and `bestFor` to `backdrops.json` and the `BACKDROPS` table in `kit/paper/backdrops.tsx`, then run `python3 library/tools/catalog.py` and `python3 library/tools/backdrop_sheet.py` (redraws the sheet). Image prompts are in `skills/papercut-explainer/references/asset-prompts.md`; the code-drawn ones are in `library/papercut/backdrops-src/`.
 - **Sound.** A new effect is one file, `library/audio/sfx/<name>.js`, whose first line is `// @sfx name | tags | seconds | description | origin`. A new mood is one JSON file in `library/audio/beds/`.
 - **Fonts.** `library/papercut/kit/fonts.ts` loads local woff2 files, so renders never touch the network.
 - **Giving back.** After an episode, `python3 library/tools/harvest.py <project>` lists what to promote into the library (`library/HARVEST.md`); then regenerate the catalogs.
@@ -284,7 +284,7 @@ Projects keep a snapshot of the kit in `src/lib/`, so an old episode renders the
 
 About **$14-19 in Claude API costs per 25-30 s reel**, at API list prices. Treat it as a yardstick, not a bill.
 
-Nothing else is metered. The voice runs locally (or use the placeholder), and the 24 backdrops and all sounds ship in the repo. Make more backdrops and sounds as you need them: a backdrop is a 1080x1920 JPEG (from any image tool, or drawn in code like the sources in `library/papercut/backdrops-src/`) and a sound is one small JS file in `library/audio/sfx/`. Remotion is free for individuals and small teams (see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
+Nothing else is metered. The voice runs locally (or use the placeholder), and the 32 backdrops and all sounds ship in the repo. Make more backdrops and sounds as you need them: a backdrop is a 1080x1920 JPEG (from any image tool, or drawn in code like the sources in `library/papercut/backdrops-src/`) and a sound is one small JS file in `library/audio/sfx/`. Remotion is free for individuals and small teams (see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
 
 What moves the cost, largest first:
 

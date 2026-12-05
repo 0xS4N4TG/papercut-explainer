@@ -1,4 +1,4 @@
-// Backdrops: 24 paper-diorama sets (1080x1920 JPEGs in public/bg/backdrops/) to use instead of <Room>, so each scene can sit in its own place.
+// Backdrops: 32 paper-diorama sets (1080x1920 JPEGs in public/bg/backdrops/) to use instead of <Room>, so each scene can sit in its own place.
 // Layout contract for every set: floor line near y 1420 (measured per set in BACKDROPS), calm middle band for props and UI, calm top for the banner,
 // plain bottom for captions, light from the top-left, no people or text baked in. Stand props and critters on BACKDROPS[name].floorY.
 // Catalogue with descriptions and bestFor: public/bg/backdrops/backdrops.json (also listed in lib/papercut/CATALOG.md).
@@ -31,6 +31,14 @@ export const BACKDROPS = {
   'subway-platform': {floorY: 1440, mood: 'night'},
   'diner': {floorY: 1440, mood: 'warm'},
   'bedroom-day': {floorY: 1450, mood: 'day'},
+  'podcast-studio': {floorY: 1440, mood: 'night'},
+  'post-office': {floorY: 1440, mood: 'warm'},
+  'beach-day': {floorY: 1440, mood: 'day'},
+  'factory-floor': {floorY: 1440, mood: 'cool'},
+  'newsroom': {floorY: 1440, mood: 'cool'},
+  'trading-floor': {floorY: 1440, mood: 'night'},
+  'gym': {floorY: 1440, mood: 'day'},
+  'campsite-night': {floorY: 1440, mood: 'night'},
 } as const;
 
 // Union of the backdrop names, for typing a scene's `backdrop` prop.

@@ -1,6 +1,6 @@
 # Papercut library
 
-A Remotion kit for short vertical (9:16) explainer reels in a cut-paper style, plus the scripts around it. The kit has paper components, 24 backdrops, camera moves, scene transitions and film-look layers. The audio folder has 79 sound effects and 8 music beds, all synthesised in code. The scripts scaffold an episode, time it to a voiceover, mix the sound, render it and pull reusable pieces back into the library.
+A Remotion kit for short vertical (9:16) explainer reels in a cut-paper style, plus the scripts around it. The kit has paper components, 32 backdrops, camera moves, scene transitions and film-look layers. The audio folder has 79 sound effects and 8 music beds, all synthesised in code. The scripts scaffold an episode, time it to a voiceover, mix the sound, render it and pull reusable pieces back into the library.
 
 The idea is that an episode is mostly choosing and configuring. Whoever builds it (you, or an agent following `../skills/papercut-explainer/SKILL.md`) reads two short catalogs instead of the kit source, picks sounds and a music bed by name, reuses kit components and scene templates, and writes new code only for what the episode needs that the kit lacks.
 
@@ -37,6 +37,7 @@ library/
     placeholder_vo.py          silent (or macOS `say`) narration, so a reel can be timed with no TTS
     selftest.sh                scaffold + build the bundled example (../examples/hello-reel), typecheck, render SFX and a still
     catalog.py  harvest.py     regenerate the two catalogs; list what an episode should give back to the library
+    backdrop_sheet.py          redraw the backdrop contact sheet (_sheet.jpg) from backdrops.json
     dialogue_timeline.py       two-speaker dialogue -> timeline.json + vo.wav (no template for it ships here)
   voice/                       optional local voiceover pipeline, see voice/README.md
 ```

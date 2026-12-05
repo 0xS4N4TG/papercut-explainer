@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased: HyperFrames build path
+## Unreleased: HyperFrames build path, eight more backdrops
 
+- Eight more code-drawn backdrops, 32 in all: `podcast-studio`, `post-office`, `beach-day`, `factory-floor`, `newsroom`, `trading-floor`,
+  `gym`, `campsite-night`. Sources are in `papercut/backdrops-src/`. `tools/backdrop_sheet.py` redraws the contact sheet from
+  `backdrops.json`. `render_backdrops.sh` with no arguments now renders every set (it rendered only the first).
 - `hyperframes/`: build a papercut reel as a HyperFrames (HTML + GSAP) video. `new_episode.sh` scaffolds `<episode>/hyperframes/`;
   `tools/vo.py` joins the VO lines and word-times them (ASR, or spread by length for placeholder lines); `tools/build.py` writes
   the scenes, taped banner with boil, torn-tag captions, frame-0 cover title, grain and `cues.json` from `hf-episode.json` and

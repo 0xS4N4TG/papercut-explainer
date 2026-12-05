@@ -23,8 +23,8 @@ The licence texts and copyright lines are in `library/papercut/public/fonts/LICE
 
 ## Backdrops
 
-`library/papercut/public/bg/backdrops/` has 24 paper-diorama backdrops. Sixteen were made with an AI image model and
-then checked and measured by hand (floor line, mood). Eight were drawn in code, and their sources are in
+`library/papercut/public/bg/backdrops/` has 32 paper-diorama backdrops. Sixteen were made with an AI image model and
+then checked and measured by hand (floor line, mood). Sixteen were drawn in code, and their sources are in
 `library/papercut/backdrops-src/`. Some jurisdictions treat purely AI-generated images as not copyrightable. They
 contain no logos, text or people, and you can use them freely, but you may not be able to enforce rights in them.
 

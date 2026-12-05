@@ -170,7 +170,7 @@ Loads `papercut-build`. Say whether the colour is for this episode or the whole 
 Add a backdrop for <place>
 ```
 
-Loads `papercut-build`. It checks the 24 existing sets first, and generates or draws a new one only if none fits (an image tool, or code like `backdrops-src/`). The JPG goes in `library/papercut/public/bg/backdrops/`, with an entry in `backdrops.json` and the `BACKDROPS` table in `kit/paper/backdrops.tsx`. Then it runs `tools/catalog.py` and `sync_kit.sh`.
+Loads `papercut-build`. It checks the 32 existing sets first, and generates or draws a new one only if none fits (an image tool, or code like `backdrops-src/`). The JPG goes in `library/papercut/public/bg/backdrops/`, with an entry in `backdrops.json` and the `BACKDROPS` table in `kit/paper/backdrops.tsx`. Then it runs `tools/catalog.py`, `tools/backdrop_sheet.py` and `sync_kit.sh`.
 
 **Add a sound effect**
 

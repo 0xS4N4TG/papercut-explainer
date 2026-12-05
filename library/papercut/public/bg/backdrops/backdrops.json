@@ -166,5 +166,61 @@
   "mood": "day",
   "desc": "Lilac wall and light wood floor. Peach bed with a patchwork quilt (x 0-220) and bedside table with a lamp (x 215-315) at the left, blank framed print above at x 80-270, y 720-970; window with peach curtains at the right (x 790-1080, y 615-1190, cropped by the edge); round lilac and peach rug at y 1560-1810. Code-drawn papercut.",
   "bestFor": "mornings, sleep, wake-up and routine beats, cozy or personal topics, home life, gentle explainers"
+ },
+ {
+  "name": "podcast-studio",
+  "floorY": 1440,
+  "mood": "night",
+  "desc": "Navy wall with a band of acoustic foam panels (y 430-1060). Wooden desk with a boom-arm mic, pop filter and small mixer at the left edge (x 0-410, y 820-1440); two shelves at the right edge with a blank glowing red sign box (x 850-1060, y 660-770) and headphones on a stand with books (y 865-1035); floor speaker below them (x 870-1080, y 1125-1425); dark wood floor with an oval rust rug at y 1570-1820. Code-drawn papercut.",
+  "bestFor": "podcasts, interviews, voice and audio topics, creator and recording beats, 'on air' moments, late-night talk"
+ },
+ {
+  "name": "post-office",
+  "floorY": 1440,
+  "mood": "warm",
+  "desc": "Cream wall. Wall of wooden PO boxes at the left edge (x 0-275, y 500-1055); blank red-framed hanging sign at the right (x 825-1075, y 475-585); long blue counter with airmail-stripe trim across the full width (y 1055-1440); wooden desk with a parcel scale and boxes at the right edge (x 780-1080, y 920-1430); mail sack and a parcel on the floor at the left (x 0-330, y 1180-1450); pale tile floor. Code-drawn papercut.",
+  "bestFor": "email, inboxes, newsletters, DMs and delivery, shipping and e-commerce, sending or receiving anything, queues"
+ },
+ {
+  "name": "beach-day",
+  "floorY": 1440,
+  "mood": "day",
+  "desc": "Blue sky with a paper sun at the right (x 770-1010, y 400-640) and two small clouds; sea band with a foam line at y 1000-1280; sand below. Red-and-cream parasol at the left edge (x 0-450, y 700-1490); palm tree at the right edge (x 660-1080, y 485-1470) with a sandcastle and flag at its foot (x 770-995, y 1160-1470); teal striped towel (x 35-345, y 1550-1720), bucket and spade (x 345-500, y 1475-1590) and beach ball (x 540-680, y 1630-1770) on the sand. Code-drawn papercut.",
+  "bestFor": "holidays, time off, passive income and 'work from anywhere' beats, summer, travel, relaxed payoffs"
+ },
+ {
+  "name": "factory-floor",
+  "floorY": 1440,
+  "mood": "cool",
+  "desc": "Pale grey panel wall with a clerestory window band across y 440-605 (full width) and an orange pipe across y 670-715: red valve wheel at the left (x 20-120, y 715-955), pressure gauge at the right (x 950-1050, y 735-840). Conveyor belt with two boxes and a control post at the left (x 0-430, y 1100-1425); orange robot arm at the right edge (x 765-1080, y 960-1425); hazard-stripe kerb at y 1415-1445; grey concrete floor with a yellow marking (x 220-860, y 1590-1630). Code-drawn papercut.",
+  "bestFor": "automation, pipelines, workflows and agents doing the work, manufacturing, scale and throughput, build systems"
+ },
+ {
+  "name": "newsroom",
+  "floorY": 1440,
+  "mood": "cool",
+  "desc": "Pale blue-grey panelled wall over a navy dado (y 1110-1440). World-map screen with red pins at the left edge (x 0-310, y 540-920); news desk with a mic and papers below it (x 0-310, y 1015-1435); studio camera on a tripod at the right edge (x 725-1080, y 885-1445); hanging stage light at the top right (x 840-1050, y 0-500) with a faint beam; glossy navy floor with light streaks. Code-drawn papercut.",
+  "bestFor": "news, announcements, launches and breaking updates, media and press, 'this just dropped' hooks, weekly round-ups"
+ },
+ {
+  "name": "trading-floor",
+  "floorY": 1440,
+  "mood": "night",
+  "desc": "Dark green wall with a blank ticker strip of green and red arrows across y 440-510 (full width). Three candlestick monitors on a desk at the left edge (x 0-325, y 645-1435); large wall screen with a rising gold line and bars at the right edge (x 770-1080, y 555-940); desk with a phone and mug below it (x 790-1080, y 1155-1430); dark tile floor. Code-drawn papercut.",
+  "bestFor": "money, markets, revenue and growth numbers, crypto and investing, pricing, 'the numbers went up' beats"
+ },
+ {
+  "name": "gym",
+  "floorY": 1440,
+  "mood": "day",
+  "desc": "Cream wall with a red stripe (y 980-1075) and a thin teal line under it. Dumbbell rack at the left edge (x 10-300, y 1010-1430) with a kettlebell beside it (x 315-420, y 1345-1480); red punching bag hanging at the right edge (x 895-1050, y 250-930); flat bench with a bottle and towel at the right (x 760-1080, y 1210-1440); dark rubber floor with a yellow lane line at y 1690-1715. Code-drawn papercut.",
+  "bestFor": "habits, training, practice and discipline, health and fitness, 'reps' metaphors, before-and-after progress"
+ },
+ {
+  "name": "campsite-night",
+  "floorY": 1440,
+  "mood": "night",
+  "desc": "Deep navy starry sky with a soft moon glow at the upper left (x 65-300, y 475-690); blue mountain range with snow caps across y 830-1300; pine trees at both edges (x 0-270, x 870-1080). Orange tent at the right (x 605-1020, y 1175-1490); campfire with logs, stones and a warm glow at the left of centre (x 250-520, y 1320-1525); tree stump (x 140-255, y 1485-1565); dark grass ground. Code-drawn papercut.",
+  "bestFor": "stories, origins and 'how it started' beats, off-grid and side projects, calm endings, late-night ideas, outdoors"
  }
 ]
