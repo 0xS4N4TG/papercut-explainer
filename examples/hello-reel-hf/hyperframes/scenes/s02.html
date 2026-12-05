@@ -24,11 +24,12 @@
 <sfx at="yours" type="chime"/>
 <script>
 drop("#s02-box", at("kit"), -400, -6);
+swing("#s02-box", at("kit") + .32, 5);
 tl.set("#s02-hint", {opacity: 0}, at("PAPER"));
 typeOn("s02-k", at("PAPER"), 5, .08);
 tl.fromTo("#s02-post", {scale: 1}, {scale: .86, duration: .07, yoyo: true, repeat: 1}, at("PAPER") + .5);
 pop("#s02-reply", at("yours"), -6);
-tl.to("#s02-crit-armR", {rotation: -150, duration: .2, ease: "back.out(2)"}, at("yours"));
-smile("s02-crit", at("yours"));
-bob("#s02-crit", 0, D, 4);
+cheer("s02-crit", at("yours"));
+blinks("s02-crit", 0, at("yours"));
+punch("#s02-reply", at("yours") + .3, 1.12);
 </script>

@@ -15,7 +15,7 @@ camera moves, scene transitions and film-look layers, which this path doesn't ha
 | `new_episode.sh` | Scaffolds `<episode>/hyperframes/` from `template/` (never overwrites a file) |
 | `template/` | `hf-episode.json`, an example scene, `package.json` with a pinned HyperFrames CLI, `hyperframes.json` |
 | `kit/paper.css` | Paper classes for scene props: `.pp` (grain + rough cut edge + drop shadow), `.pill`, `.t-arch` / `.t-inter` / `.t-serif`, critter and certificate parts |
-| `kit/helpers.js` | GSAP helpers: `at(word)`, `pop`, `drop`, `slide`, `bob`, `hop`, `shake`, `wiggle`, `stamp`, `alert`, `smile`, `sparkle`, `typeOn` |
+| `kit/helpers.js` | GSAP helpers: `at(word)`, `pop`, `drop`, `slide`, `bob`, `hop`, `shake`, `wiggle`, `stamp`, `alert`, `smile`, `sparkle`, `typeOn`, and the 12-principles set: `hopA`, `slam`, `dart`, `swing`, `trail`, `toss`, `punch`, `glide`, `blink`, `blinks`, `drift`, `look`, `cheer` |
 | `tools/vo.py` | Joins the final VO lines into `assets/vo/vo.wav` and writes `timing.json` (word times by ASR, or spread by length for placeholder lines) |
 | `tools/build.py` | Writes `index.html`, one sub-composition per scene, the taped banner, the torn-tag captions, the grain and `cues.json` |
 | `tools/audio.sh` | Renders the music bed and SFX from `cues.json` with the library's Web Audio engine |
@@ -99,6 +99,25 @@ Macros, expanded by `build.py`:
 | `<sparkles id x y [n]/>` | hidden stars for `sparkle(id, t, n, dist)` |
 | `<typed id text/>` | one hidden span per letter for `typeOn(id, t, n)` |
 | `<sfx at type [occ] [offset]/>` | a sound cue on a spoken word (or at seconds); names from `library/audio/CATALOG.md` |
+
+## The 12 principles on this path
+
+Paper is rigid, so a squash becomes an overshoot. Each scene should have one anticipation and one exaggerated beat.
+
+| Principle | Helper |
+|---|---|
+| 1 Squash and stretch (as overshoot) | `pop`, `punch(sel, t, s)` |
+| 2 Anticipation | `hopA` (dip, then hop), `slam` (lift, then land), `dart` (pull back, then go) |
+| 3 Staging | one focal prop per beat, in the centre; set dressing at the side edges |
+| 4 Pose to pose / straight ahead | poses on `at("word")`; `bob`, `blinks`, `drift` underneath |
+| 5 Follow-through and overlap | `swing(sel, t, amp)` after a landing, `trail([sels], t, fn, lag)` |
+| 6 Slow in and slow out | every helper eases; `glide` for a custom move |
+| 7 Arcs | `toss(sel, t, dx, dy, h)`, `hopA` |
+| 8 Secondary action | `blinks`, `drift`, `sparkle`, `bob` (quieter than the event) |
+| 9 Timing | one event per stressed word, 0.4-0.8 s apart; pops 6-9 frames |
+| 10 Exaggeration | `punch` on the number that matters, `slam`, the hook's `pushOut` |
+| 11 Solid drawing | `.pp` pieces stacked with a darker underside strip; light from the top-left |
+| 12 Appeal | `<critter>` with `look`, `alert`, `smile`, `cheer` |
 
 In the script: `tl` (the scene timeline), `D` (scene seconds), `at(word, occ)` (that word's time in this scene) and the helpers
 in `kit/helpers.js`.

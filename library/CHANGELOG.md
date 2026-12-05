@@ -7,6 +7,8 @@
   the scenes, taped banner with boil, torn-tag captions, frame-0 cover title, grain and `cues.json` from `hf-episode.json` and
   `scenes/*.html`; `tools/audio.sh` renders the bed and SFX with the existing Web Audio engine. Scene files get the paper kit
   (`kit/paper.css`, `kit/helpers.js`) and macros for the critter, certificates, sparkles, typing and sound cues.
+- `hyperframes/kit/helpers.js`: 12-principles helpers (`hopA`, `slam`, `dart`, `swing`, `trail`, `toss`, `punch`, `glide`, `blink`, `blinks`,
+  `drift`, `look`, `cheer`), mapped to the principles in `hyperframes/README.md`.
 - `examples/hello-reel-hf`: the hello reel on that path. Passes `hyperframes check` (two expected warnings) and renders.
 - `papercut-build` picks a renderer: Remotion (default), HyperFrames, or Kinetograph for either project.
 

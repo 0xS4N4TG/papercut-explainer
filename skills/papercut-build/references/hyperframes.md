@@ -25,6 +25,9 @@ The library side is `library/hyperframes/` (read its `README.md` once: macros, h
    can write the others in parallel, one file each, with the same brief as the Remotion path, reading
    `library/hyperframes/README.md` instead of the kit catalog. Time every event with `at("word")`, never with fixed seconds,
    so a re-voice retimes it.
+   Apply the 12 principles with the kit's helpers (table in `library/hyperframes/README.md`): each scene gets one
+   anticipation (`hopA`, `slam`, `dart`), follow-through on what lands (`swing`, `trail`), one exaggerated beat (`punch`)
+   and quiet secondary action (`blinks`, `drift`, `bob`).
 5. `python3 <lib>/hyperframes/tools/build.py .`, then `<lib>/hyperframes/tools/audio.sh .`, then `build.py` once more.
 6. `npx --yes hyperframes@0.10.15 check --json`: fix every error, weigh every warning (`outside_safe_zone` means a word sits
    under a platform's UI). Then `snapshot --at <seconds>` at each scene's key moments and look at the frames

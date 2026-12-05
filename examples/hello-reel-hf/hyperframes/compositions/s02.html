@@ -116,17 +116,75 @@ const sparkle = (id, t, n = 6, dist = 110) => {
 // letter-by-letter typing for <span>s with ids `${id}-0..n-1` (about 2 frames a character)
 const typeOn = (id, t, n, per = .07) => { for (let k = 0; k < n; k++) tl.set(`#${id}-${k}`, {opacity: 1}, t + k * per); };
 
+// ---------- the 12 principles, in cut paper (skills/papercut-explainer/references/motion-principles.md) ----------
+// Paper is rigid: it never squashes. These helpers give you anticipation, follow-through, arcs, overlap and one
+// exaggerated beat with transforms only. Times are scene seconds; every helper is safe to seek backwards.
+
+// 2 anticipation + 7 arc: dip for 3 frames, then hop on a sine arc and land with a small settle (a hop with intent)
+const hopA = (sel, t, h = 34) => {
+  tl.to(sel, {y: 8, duration: .1, ease: "power1.out"}, t - .1);
+  tl.to(sel, {y: -h, duration: .16, ease: "power2.out"}, t);
+  tl.to(sel, {y: 0, duration: .16, ease: "power2.in"}, t + .16);
+  tl.to(sel, {y: 4, duration: .04}, t + .32); tl.to(sel, {y: 0, duration: .06}, t + .36);
+};
+// 2 anticipation + 10 exaggeration: a visible prop lifts for 4 frames, slams down on t and shakes (a stamp, a gavel, a "no")
+const slam = (sel, t, lift = 18) => {
+  tl.to(sel, {y: -lift, scale: 1.08, duration: .13, ease: "power2.out"}, t - .13);
+  tl.to(sel, {y: 0, scale: 1, duration: .05, ease: "power4.in"}, t);
+  shake(sel, t + .05, 8);
+};
+// 2 anticipation for a slide or exit: pull back `back` px against the move for 3-4 frames, then go to (dx, dy)
+const dart = (sel, t, dx = 0, dy = 0, d = .28, back = .08) => {
+  tl.to(sel, {x: -dx * back, y: -dy * back, duration: .12, ease: "power1.out"}, t - .12);
+  tl.to(sel, {x: dx, y: dy, duration: d, ease: "power3.in"}, t);
+};
+// 5 follow-through: a hung or just-landed prop swings like a pendulum and comes to rest (set transform-origin on the element)
+const swing = (sel, t, amp = 9, per = .22) => {
+  [amp, -amp * .6, amp * .35, -amp * .18, 0].forEach((r, k) => tl.to(sel, {rotation: r, duration: per, ease: "sine.inOut"}, t + k * per));
+};
+// 5 overlapping action: run one helper over several parts, each starting `lag` s after the last (3 cards, 5 coins, limbs)
+const trail = (sels, t, fn, lag = .066) => sels.forEach((s, k) => fn(s, t + k * lag, k));
+// 7 arcs: a prop flies in from (dx, dy) along a curve that peaks `h` px above its landing spot, with a quarter turn
+const toss = (sel, t, dx = -500, dy = 200, h = 160, d = .42) => {
+  tl.fromTo(sel, {opacity: 0}, {opacity: 1, duration: .04}, t);
+  tl.fromTo(sel, {x: dx, rotation: -40}, {x: 0, rotation: 0, duration: d, ease: "none"}, t);
+  tl.fromTo(sel, {y: dy}, {y: -h, duration: d * .5, ease: "power2.out"}, t);
+  tl.to(sel, {y: 0, duration: d * .5, ease: "power2.in"}, t + d * .5);
+};
+// 10 exaggeration: the one beat that matters punches to `s` in 4 frames and settles (a number landing, a price, a result)
+const punch = (sel, t, s = 1.22) => {
+  tl.to(sel, {scale: s, duration: .13, ease: "power3.out"}, t);
+  tl.to(sel, {scale: 1, duration: .3, ease: "back.out(2.2)"}, t + .13);
+};
+// 6 slow in and out for anything custom: move a prop to (x, y) with ease on both ends
+const glide = (sel, t, x = 0, y = 0, d = .5) => tl.to(sel, {x, y, duration: d, ease: "power2.inOut"}, t);
+// 8 secondary action: the critter blinks (3 frames), and blinks on a fixed rhythm between t0 and t1
+const blink = (id, t) => { tl.to(`#${id}-eyes`, {scaleY: .1, duration: .05}, t); tl.to(`#${id}-eyes`, {scaleY: 1, duration: .05}, t + .08); };
+const blinks = (id, t0, t1, every = 1.9) => { for (let t = t0 + every * .6; t < t1 - .2; t += every) blink(id, t); };
+// 8 secondary action: slow ambient drift between t0 and t1 (a cloud, a floating badge); quieter than any event
+const drift = (sel, t0, t1, dx = 14, dy = 0) => tl.fromTo(sel, {x: 0, y: 0}, {x: dx, y: dy, duration: Math.max(.2, t1 - t0), ease: "sine.inOut"}, t0);
+// 12 appeal: the critter looks toward a point (eyes shift a few px), then back with look(id, t, 0, 0)
+const look = (id, t, dx = 8, dy = 0) => tl.to(`#${id}-eyes`, {x: dx, y: dy, duration: .12, ease: "power2.out"}, t);
+// critter reaction with anticipation: crouch, jump, arms up, smile (the payoff beat)
+const cheer = (id, t) => {
+  hopA(`#${id}`, t, 40);
+  tl.to(`#${id}-armL`, {rotation: 150, duration: .18, ease: "back.out(2)"}, t);
+  tl.to(`#${id}-armR`, {rotation: -150, duration: .18, ease: "back.out(2)"}, t + .066);
+  smile(id, t);
+};
+
     tl.fromTo("#s02-cam", {scale: 1.0}, {scale: 1.05, duration: D - 0.0, ease: "sine.inOut"}, 0);
     tl.fromTo("#s02-cam", {x: 700}, {x: 0, duration: .26, ease: "power3.out"}, 0);
 
 drop("#s02-box", at("kit"), -400, -6);
+swing("#s02-box", at("kit") + .32, 5);
 tl.set("#s02-hint", {opacity: 0}, at("PAPER"));
 typeOn("s02-k", at("PAPER"), 5, .08);
 tl.fromTo("#s02-post", {scale: 1}, {scale: .86, duration: .07, yoyo: true, repeat: 1}, at("PAPER") + .5);
 pop("#s02-reply", at("yours"), -6);
-tl.to("#s02-crit-armR", {rotation: -150, duration: .2, ease: "back.out(2)"}, at("yours"));
-smile("s02-crit", at("yours"));
-bob("#s02-crit", 0, D, 4);
+cheer("s02-crit", at("yours"));
+blinks("s02-crit", 0, at("yours"));
+punch("#s02-reply", at("yours") + .3, 1.12);
 
     window.__timelines["s02"] = tl;
   </script>
