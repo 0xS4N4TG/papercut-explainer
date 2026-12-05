@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Hello reel (HyperFrames)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1a1714; }
+      #root { width: 100%; height: 100%; position: relative; }
+      #grain { position: absolute; inset: 0; overflow: hidden; z-index: 5; pointer-events: none; }
+      #grain-img { position: absolute; left: 0; top: 0; width: 1280px; height: 2120px; opacity: .05; mix-blend-mode: overlay; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.22" data-width="1080" data-height="1920">
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0.0" data-duration="4.073" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="4.073" data-duration="4.147" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="banner" data-composition-id="banner" data-composition-src="compositions/banner.html" data-start="0" data-duration="8.22"
+        data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="8.22"
+        data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="grain" class="clip" data-start="0" data-duration="8.22" data-track-index="4" data-layout-ignore><img id="grain-img" src="assets/bg/grain.png" alt="" /></div>
+      <audio id="vo" class="clip" src="assets/vo/vo.wav" data-start="0" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#grain-img", {x: -41, y: -135}, 0.000);
+tl.set("#grain-img", {x: -11, y: -109}, 0.067);
+tl.set("#grain-img", {x: -24, y: -11}, 0.133);
+tl.set("#grain-img", {x: -34, y: -65}, 0.200);
+tl.set("#grain-img", {x: -193, y: -81}, 0.267);
+tl.set("#grain-img", {x: -2, y: -137}, 0.333);
+tl.set("#grain-img", {x: -34, y: -187}, 0.400);
+tl.set("#grain-img", {x: -160, y: -172}, 0.467);
+tl.set("#grain-img", {x: -105, y: -80}, 0.533);
+tl.set("#grain-img", {x: -137, y: -103}, 0.600);
+tl.set("#grain-img", {x: -61, y: -174}, 0.667);
+tl.set("#grain-img", {x: -54, y: -137}, 0.733);
+tl.set("#grain-img", {x: -197, y: -13}, 0.800);
+tl.set("#grain-img", {x: -145, y: -96}, 0.867);
+tl.set("#grain-img", {x: -129, y: -154}, 0.933);
+tl.set("#grain-img", {x: -4, y: -101}, 1.000);
+tl.set("#grain-img", {x: -160, y: -5}, 1.067);
+tl.set("#grain-img", {x: -182, y: -165}, 1.133);
+tl.set("#grain-img", {x: -42, y: -42}, 1.200);
+tl.set("#grain-img", {x: -87, y: -168}, 1.267);
+tl.set("#grain-img", {x: -167, y: -200}, 1.333);
+tl.set("#grain-img", {x: -199, y: -147}, 1.400);
+tl.set("#grain-img", {x: -2, y: -145}, 1.467);
+tl.set("#grain-img", {x: -158, y: -158}, 1.533);
+tl.set("#grain-img", {x: -126, y: -120}, 1.600);
+tl.set("#grain-img", {x: -150, y: -62}, 1.667);
+tl.set("#grain-img", {x: -27, y: -40}, 1.733);
+tl.set("#grain-img", {x: -148, y: -154}, 1.800);
+tl.set("#grain-img", {x: -24, y: -150}, 1.867);
+tl.set("#grain-img", {x: -102, y: -124}, 1.933);
+tl.set("#grain-img", {x: -195, y: -108}, 2.000);
+tl.set("#grain-img", {x: -94, y: -158}, 2.067);
+tl.set("#grain-img", {x: -163, y: -133}, 2.133);
+tl.set("#grain-img", {x: -184, y: -116}, 2.200);
+tl.set("#grain-img", {x: -123, y: -46}, 2.267);
+tl.set("#grain-img", {x: -50, y: -200}, 2.333);
+tl.set("#grain-img", {x: -48, y: -27}, 2.400);
+tl.set("#grain-img", {x: -19, y: -114}, 2.467);
+tl.set("#grain-img", {x: -184, y: -121}, 2.533);
+tl.set("#grain-img", {x: -110, y: -122}, 2.600);
+tl.set("#grain-img", {x: -77, y: -22}, 2.667);
+tl.set("#grain-img", {x: -120, y: -153}, 2.733);
+tl.set("#grain-img", {x: -77, y: -80}, 2.800);
+tl.set("#grain-img", {x: -20, y: -155}, 2.867);
+tl.set("#grain-img", {x: -186, y: -135}, 2.933);
+tl.set("#grain-img", {x: -195, y: -9}, 3.000);
+tl.set("#grain-img", {x: -109, y: -97}, 3.067);
+tl.set("#grain-img", {x: -196, y: -60}, 3.133);
+tl.set("#grain-img", {x: -93, y: -107}, 3.200);
+tl.set("#grain-img", {x: -104, y: -52}, 3.267);
+tl.set("#grain-img", {x: -198, y: -85}, 3.333);
+tl.set("#grain-img", {x: -189, y: -19}, 3.400);
+tl.set("#grain-img", {x: -154, y: -41}, 3.467);
+tl.set("#grain-img", {x: -150, y: -170}, 3.533);
+tl.set("#grain-img", {x: -7, y: -138}, 3.600);
+tl.set("#grain-img", {x: -82, y: -112}, 3.667);
+tl.set("#grain-img", {x: -69, y: -110}, 3.733);
+tl.set("#grain-img", {x: -66, y: -136}, 3.800);
+tl.set("#grain-img", {x: -2, y: -82}, 3.867);
+tl.set("#grain-img", {x: -173, y: -50}, 3.933);
+tl.set("#grain-img", {x: -9, y: -1}, 4.000);
+tl.set("#grain-img", {x: -106, y: -125}, 4.067);
+tl.set("#grain-img", {x: -191, y: -90}, 4.133);
+tl.set("#grain-img", {x: -177, y: -147}, 4.200);
+tl.set("#grain-img", {x: -113, y: -69}, 4.267);
+tl.set("#grain-img", {x: -44, y: -108}, 4.333);
+tl.set("#grain-img", {x: -163, y: -113}, 4.400);
+tl.set("#grain-img", {x: -130, y: -21}, 4.467);
+tl.set("#grain-img", {x: -61, y: -177}, 4.533);
+tl.set("#grain-img", {x: -121, y: -25}, 4.600);
+tl.set("#grain-img", {x: -119, y: -122}, 4.667);
+tl.set("#grain-img", {x: -155, y: -180}, 4.733);
+tl.set("#grain-img", {x: -40, y: -162}, 4.800);
+tl.set("#grain-img", {x: -16, y: -24}, 4.867);
+tl.set("#grain-img", {x: -121, y: -77}, 4.933);
+tl.set("#grain-img", {x: -159, y: -16}, 5.000);
+tl.set("#grain-img", {x: -188, y: -180}, 5.067);
+tl.set("#grain-img", {x: -47, y: -64}, 5.133);
+tl.set("#grain-img", {x: -97, y: -192}, 5.200);
+tl.set("#grain-img", {x: -140, y: -11}, 5.267);
+tl.set("#grain-img", {x: -48, y: -112}, 5.333);
+tl.set("#grain-img", {x: -136, y: -84}, 5.400);
+tl.set("#grain-img", {x: -34, y: -93}, 5.467);
+tl.set("#grain-img", {x: -163, y: -186}, 5.533);
+tl.set("#grain-img", {x: -37, y: -192}, 5.600);
+tl.set("#grain-img", {x: -74, y: -115}, 5.667);
+tl.set("#grain-img", {x: -147, y: -167}, 5.733);
+tl.set("#grain-img", {x: -13, y: -56}, 5.800);
+tl.set("#grain-img", {x: -167, y: -39}, 5.867);
+tl.set("#grain-img", {x: -95, y: -173}, 5.933);
+tl.set("#grain-img", {x: -157, y: -89}, 6.000);
+tl.set("#grain-img", {x: -105, y: -162}, 6.067);
+tl.set("#grain-img", {x: -185, y: -93}, 6.133);
+tl.set("#grain-img", {x: -125, y: -164}, 6.200);
+tl.set("#grain-img", {x: -84, y: -42}, 6.267);
+tl.set("#grain-img", {x: -157, y: -67}, 6.333);
+tl.set("#grain-img", {x: -84, y: -76}, 6.400);
+tl.set("#grain-img", {x: -24, y: -14}, 6.467);
+tl.set("#grain-img", {x: -119, y: -78}, 6.533);
+tl.set("#grain-img", {x: -130, y: -126}, 6.600);
+tl.set("#grain-img", {x: -80, y: -97}, 6.667);
+tl.set("#grain-img", {x: -163, y: -172}, 6.733);
+tl.set("#grain-img", {x: -104, y: -64}, 6.800);
+tl.set("#grain-img", {x: -155, y: -40}, 6.867);
+tl.set("#grain-img", {x: -73, y: -114}, 6.933);
+tl.set("#grain-img", {x: -154, y: -178}, 7.000);
+tl.set("#grain-img", {x: -75, y: -131}, 7.067);
+tl.set("#grain-img", {x: -69, y: 0}, 7.133);
+tl.set("#grain-img", {x: -60, y: -72}, 7.200);
+tl.set("#grain-img", {x: -108, y: -184}, 7.267);
+tl.set("#grain-img", {x: -2, y: -109}, 7.333);
+tl.set("#grain-img", {x: -23, y: -50}, 7.400);
+tl.set("#grain-img", {x: -31, y: -192}, 7.467);
+tl.set("#grain-img", {x: -6, y: -122}, 7.533);
+tl.set("#grain-img", {x: -107, y: -57}, 7.600);
+tl.set("#grain-img", {x: -20, y: -29}, 7.667);
+tl.set("#grain-img", {x: -129, y: -76}, 7.733);
+tl.set("#grain-img", {x: -133, y: -3}, 7.800);
+tl.set("#grain-img", {x: -24, y: -17}, 7.867);
+tl.set("#grain-img", {x: -125, y: -113}, 7.933);
+tl.set("#grain-img", {x: -34, y: -155}, 8.000);
+tl.set("#grain-img", {x: -52, y: -198}, 8.067);
+tl.set("#grain-img", {x: -79, y: -60}, 8.133);
+tl.set("#grain-img", {x: -2, y: -136}, 8.200);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

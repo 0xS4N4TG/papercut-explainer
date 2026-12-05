@@ -1,0 +1,31 @@
+/* Papercut kit for HyperFrames scenes. build.py injects this into every scene file, with SCOPE replaced by the
+   scene's composition-id attribute selector and SID by the scene id, so classes never leak between scenes.
+   Every prop is paper: flat fill, grain, rough cut edge, drop shadow from the top-left. Shading is stacked cut pieces. */
+SCOPE .cam { position: absolute; inset: 0; }
+SCOPE .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+SCOPE .abs { position: absolute; }
+/* one cut piece of paper */
+SCOPE .pp { position: absolute; filter: url(#SID-rough) drop-shadow(0 5px 4px rgba(0,0,0,.38)); }
+SCOPE .pp::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url('assets/bg/grain.png') 0 0 / 512px 512px; mix-blend-mode: multiply; opacity: .16; }
+/* type: heavy caps sans, label sans, soft bold serif */
+SCOPE .t-arch { font-family: 'PC Archivo', sans-serif; color: #1C1B17; line-height: 1; }
+SCOPE .t-inter { font-family: 'PC Inter', sans-serif; font-weight: 800; color: #1C1B17; line-height: 1.05; }
+SCOPE .t-serif { font-family: 'PC Fraunces', serif; font-weight: 900; color: #1C1B17; line-height: 1; }
+SCOPE .pill { position: absolute; border-radius: 999px; padding: 10px 22px; font-family: 'PC Inter', sans-serif; font-weight: 800;
+  font-size: 30px; letter-spacing: .04em; white-space: nowrap; background: #1C1B17; color: #F3E6D3; }
+SCOPE .lines i { display: block; height: 12px; border-radius: 6px; background: #B9AE9C; margin: 12px 0; }
+SCOPE .star { position: absolute; width: 34px; height: 34px; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+/* <critter>: the kit's boxy orange hero (C.hero #D67354, shade #A9553B) */
+SCOPE .crit { position: absolute; width: 200px; height: 250px; transform-origin: 50% 100%; }
+SCOPE .crit .body { left: 0; top: 40px; width: 200px; height: 165px; border-radius: 22px; background: var(--hero, #D67354); overflow: hidden; }
+SCOPE .crit .shade { position: absolute; left: 0; bottom: 0; width: 100%; height: 34px; background: var(--heroLo, #A9553B); }
+SCOPE .crit .eyes { position: absolute; left: 0; top: 0; width: 200px; height: 120px; transform-origin: 100px 72px; }
+SCOPE .crit .eye { position: absolute; top: 58px; width: 22px; height: 30px; border-radius: 50%; background: #1C1B17; }
+SCOPE .crit .mouth { position: absolute; left: 86px; top: 104px; width: 28px; height: 8px; border-radius: 4px; background: #1C1B17; opacity: 0; }
+SCOPE .crit .leg { top: 196px; width: 36px; height: 54px; border-radius: 6px; background: var(--heroLo, #A9553B); }
+SCOPE .crit .arm { top: 100px; width: 30px; height: 92px; border-radius: 8px; background: var(--hero, #D67354); transform-origin: 50% 8px; }
+/* <cert>: certificate card with a coloured frame and seal */
+SCOPE .cert { position: absolute; background: #EFE6D6; border-radius: 6px; }
+SCOPE .cert .frame { position: absolute; inset: 12px; border: 4px solid; border-radius: 3px; }
+SCOPE .cert .seal { position: absolute; border-radius: 50%; }

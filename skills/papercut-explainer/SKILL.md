@@ -5,7 +5,7 @@ description: Make a papercut reel, video or explainer end to end. Short vertical
 
 # Papercut Explainer
 
-A ~20-45 s vertical explainer that looks like layered construction paper brought to life: grainy paper props with drop shadows, rigid cut-out animation, a slow camera push with stop-motion paper boil, a taped headline banner per beat and word-by-word torn-paper caption tags. Built with Remotion, optional AI-generated textured assets, and any TTS.
+A ~20-45 s vertical explainer that looks like layered construction paper brought to life: grainy paper props with drop shadows, rigid cut-out animation, a slow camera push with stop-motion paper boil, a taped headline banner per beat and word-by-word torn-paper caption tags. Built with Remotion or HyperFrames (and renderable with Kinetograph), optional AI-generated textured assets, and any TTS.
 
 Every beat runs three tracks:
 - the voiceover tells the story
@@ -96,7 +96,8 @@ The first three lines passing means Standard. The `qwen_tts` import passing as w
 
 - Strategy notes win over style notes: 22-30 s, and no news-framed hooks.
 - Parallelise independent work (scene groups, backdrops and props, re-renders) with agents in one go.
-- Render only when asked. Preview in the Remotion Studio.
+- Render only when asked. Preview in the Remotion Studio, or the HyperFrames Studio for a HyperFrames build.
+- Renderer: Remotion by default; HyperFrames or Kinetograph when the user asks (`papercut-build`, section Renderer).
 
 ## Shared references
 

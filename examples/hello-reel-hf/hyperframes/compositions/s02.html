@@ -1,0 +1,133 @@
+<template>
+  <style>
+@font-face { font-family: 'PC Archivo'; src: url('assets/fonts/archivo-black-400-latin.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'PC Fraunces'; src: url('assets/fonts/fraunces-900-latin.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'PC Inter'; src: url('assets/fonts/inter-800-latin.woff2') format('woff2'); font-weight: 800; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #1a1714; }
+/* Papercut kit for HyperFrames scenes. build.py injects this into every scene file, with [data-composition-id="s02"] replaced by the
+   scene's composition-id attribute selector and s02 by the scene id, so classes never leak between scenes.
+   Every prop is paper: flat fill, grain, rough cut edge, drop shadow from the top-left. Shading is stacked cut pieces. */
+[data-composition-id="s02"] .cam { position: absolute; inset: 0; }
+[data-composition-id="s02"] .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+[data-composition-id="s02"] .abs { position: absolute; }
+/* one cut piece of paper */
+[data-composition-id="s02"] .pp { position: absolute; filter: url(#s02-rough) drop-shadow(0 5px 4px rgba(0,0,0,.38)); }
+[data-composition-id="s02"] .pp::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url('assets/bg/grain.png') 0 0 / 512px 512px; mix-blend-mode: multiply; opacity: .16; }
+/* type: heavy caps sans, label sans, soft bold serif */
+[data-composition-id="s02"] .t-arch { font-family: 'PC Archivo', sans-serif; color: #1C1B17; line-height: 1; }
+[data-composition-id="s02"] .t-inter { font-family: 'PC Inter', sans-serif; font-weight: 800; color: #1C1B17; line-height: 1.05; }
+[data-composition-id="s02"] .t-serif { font-family: 'PC Fraunces', serif; font-weight: 900; color: #1C1B17; line-height: 1; }
+[data-composition-id="s02"] .pill { position: absolute; border-radius: 999px; padding: 10px 22px; font-family: 'PC Inter', sans-serif; font-weight: 800;
+  font-size: 30px; letter-spacing: .04em; white-space: nowrap; background: #1C1B17; color: #F3E6D3; }
+[data-composition-id="s02"] .lines i { display: block; height: 12px; border-radius: 6px; background: #B9AE9C; margin: 12px 0; }
+[data-composition-id="s02"] .star { position: absolute; width: 34px; height: 34px; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+/* <critter>: the kit's boxy orange hero (C.hero #D67354, shade #A9553B) */
+[data-composition-id="s02"] .crit { position: absolute; width: 200px; height: 250px; transform-origin: 50% 100%; }
+[data-composition-id="s02"] .crit .body { left: 0; top: 40px; width: 200px; height: 165px; border-radius: 22px; background: var(--hero, #D67354); overflow: hidden; }
+[data-composition-id="s02"] .crit .shade { position: absolute; left: 0; bottom: 0; width: 100%; height: 34px; background: var(--heroLo, #A9553B); }
+[data-composition-id="s02"] .crit .eyes { position: absolute; left: 0; top: 0; width: 200px; height: 120px; transform-origin: 100px 72px; }
+[data-composition-id="s02"] .crit .eye { position: absolute; top: 58px; width: 22px; height: 30px; border-radius: 50%; background: #1C1B17; }
+[data-composition-id="s02"] .crit .mouth { position: absolute; left: 86px; top: 104px; width: 28px; height: 8px; border-radius: 4px; background: #1C1B17; opacity: 0; }
+[data-composition-id="s02"] .crit .leg { top: 196px; width: 36px; height: 54px; border-radius: 6px; background: var(--heroLo, #A9553B); }
+[data-composition-id="s02"] .crit .arm { top: 100px; width: 30px; height: 92px; border-radius: 8px; background: var(--hero, #D67354); transform-origin: 50% 8px; }
+/* <cert>: certificate card with a coloured frame and seal */
+[data-composition-id="s02"] .cert { position: absolute; background: #EFE6D6; border-radius: 6px; }
+[data-composition-id="s02"] .cert .frame { position: absolute; inset: 12px; border: 4px solid; border-radius: 3px; }
+[data-composition-id="s02"] .cert .seal { position: absolute; border-radius: 50%; }
+
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="s02-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="14" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+    <div id="s02-cam" class="cam" style="transform-origin: 50% 45%;">
+      <img id="s02-bg" class="bg" src="assets/bg/cafe.jpg" alt="" />
+
+<div id="s02-box" class="abs" style="left:60px; top:620px; width:260px; height:220px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:40px; width:260px; height:180px; border-radius:6px; background:#B88A5A;"></div>
+  <div class="pp" style="left:-10px; top:20px; width:280px; height:44px; border-radius:6px; background:#CFA270;"></div>
+  <div class="abs" style="left:110px; top:20px; width:40px; height:200px; background:#C3B284; opacity:.85;"></div>
+  <div class="pill" style="left:58px; top:120px; font-size:26px;">THE KIT</div>
+</div>
+<div id="s02-phone" class="abs" style="left:380px; top:450px; width:440px; height:620px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:0; width:440px; height:620px; border-radius:52px; background:#1C1B17;"></div>
+  <div class="pp" style="left:20px; top:22px; width:400px; height:576px; border-radius:38px; background:#F3EEE6; overflow:hidden">
+    <div class="abs" style="left:22px; top:40px; width:356px; height:240px; border-radius:16px; background:#293042;"></div>
+    <div class="t-serif abs" style="left:22px; width:356px; top:120px; text-align:center; font-size:58px; color:#F5C542;">cut paper</div>
+    <div id="s02-reply" class="abs t-inter" style="left:22px; top:306px; width:300px; padding:14px 20px; border-radius:20px; background:#E1D6C5; font-size:26px;">Here's the kit ✓</div>
+    <div class="abs" style="left:18px; top:484px; width:262px; height:66px; border-radius:33px; background:#fff; border:3px solid #CFC5B6;"></div>
+    <div id="s02-hint" class="abs t-inter" style="left:42px; top:503px; font-size:24px; color:#A59A89;">Add a comment…</div>
+    <div class="abs t-arch" style="left:42px; top:500px; font-size:34px;"><span id="s02-k-0" style="opacity:0">P</span><span id="s02-k-1" style="opacity:0">A</span><span id="s02-k-2" style="opacity:0">P</span><span id="s02-k-3" style="opacity:0">E</span><span id="s02-k-4" style="opacity:0">R</span></div>
+    <div id="s02-post" class="pp pill" style="left:290px; top:490px; background:#3968AD; color:#fff; font-size:24px;">Post</div>
+  </div>
+</div>
+<div id="s02-crit" class="crit" style="left:840px; top:880px;" data-layout-ignore><div id="s02-crit-armL" class="pp arm" style="left:-22px"></div><div id="s02-crit-armR" class="pp arm" style="left:192px"></div><div class="pp leg" style="left:38px"></div><div class="pp leg" style="left:126px"></div><div class="pp body"><div class="shade"></div><div id="s02-crit-eyes" class="eyes"><div class="eye" style="left:56px"></div><div class="eye" style="left:122px"></div></div><div id="s02-crit-mouth" class="mouth"></div></div></div>
+
+
+
+
+
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.147;
+    const WORDS = [{"w": "Want", "s": 0.08, "e": 0.367}, {"w": "the", "s": 0.399, "e": 0.614}, {"w": "kit?", "s": 0.638, "e": 0.924}, {"w": "Comment", "s": 0.956, "e": 1.458}, {"w": "PAPER", "s": 1.514, "e": 1.872}, {"w": "and", "s": 1.912, "e": 2.127}, {"w": "it's", "s": 2.151, "e": 2.437}, {"w": "yours.", "s": 2.469, "e": 2.899}];
+// Papercut motion helpers for HyperFrames scenes (GSAP). build.py puts this inside every scene's script, after
+// `const tl = gsap.timeline({paused: true})`, `const D` (scene seconds) and `const WORDS` (this scene's words, scene time).
+// Timings follow style-guide section 9: pops 6-9 frames with overshoot, everything on ones, no CSS animation.
+// Every helper uses fromTo or relative tweens on transforms, so seeking backwards is safe.
+
+// at("free") -> scene time of the first word containing "free" (case-insensitive); at("free", 2) for the 2nd one.
+const at = (needle, occ = 1) => {
+  let n = 0;
+  for (const w of WORDS) if (w.w.toLowerCase().includes(String(needle).toLowerCase()) && ++n === occ) return w.s;
+  console.error(`at(): "${needle}" #${occ} is not spoken in this scene`);
+  return 0;
+};
+// prop pop-in: scale 0 -> 1 with overshoot, a small rotation settling to 0
+const pop = (sel, t, r = 6, d = .28) => tl.fromTo(sel, {scale: 0, rotation: r}, {scale: 1, rotation: 0, duration: d, ease: "back.out(2.6)"}, t);
+// drop in from above and land at rotation r
+const drop = (sel, t, dy = -260, r = 0) => tl.fromTo(sel, {y: dy, opacity: 0, rotation: r - 8}, {y: 0, opacity: 1, rotation: r, duration: .32, ease: "back.out(1.8)"}, t);
+// slide in from (dx, dy) with a 4-8% overshoot
+const slide = (sel, t, dx = 600, dy = 0, d = .32) => tl.fromTo(sel, {x: dx, y: dy}, {x: 0, y: 0, duration: d, ease: "back.out(1.4)"}, t);
+// idle bob between t0 and t1
+const bob = (sel, t0, t1, amp = 5, per = .55) => { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, {y: 0}, {y: -amp, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0); };
+const hop = (sel, t, h = 26) => { tl.to(sel, {y: -h, duration: .14, ease: "power2.out"}, t); tl.to(sel, {y: 0, duration: .16, ease: "bounce.out"}, t + .14); };
+const shake = (sel, t, a = 10) => { tl.to(sel, {x: a, duration: .04}, t); tl.to(sel, {x: -a * .7, duration: .05}, t + .04); tl.to(sel, {x: a * .4, duration: .05}, t + .09); tl.to(sel, {x: 0, duration: .06}, t + .14); };
+// wiggle (struggle, typing, waving) from t0 to t1
+const wiggle = (sel, t0, t1, prop = "rotation", amt = 8, per = .18) => { const n = Math.max(1, Math.floor((t1 - t0) / per)); tl.fromTo(sel, {[prop]: 0}, {[prop]: amt, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0); };
+// ink stamp: slams in from 1.6x
+const stamp = (sel, t, op = .92) => tl.fromTo(sel, {scale: 1.6, opacity: 0}, {scale: 1, opacity: op, duration: .1, ease: "power3.in"}, t);
+// critter expressions (ids from the <critter> macro)
+const alert = (id, t) => { tl.to(`#${id}-eyes`, {scale: 1.4, duration: .1, ease: "back.out(3)"}, t); tl.set(`#${id}-mouth`, {opacity: 1, width: 26, height: 26, left: 87, top: 100, borderRadius: "50%"}, t); };
+const smile = (id, t) => tl.set(`#${id}-mouth`, {opacity: 1, width: 40, height: 10, left: 80, top: 104, borderRadius: "0 0 20px 20px"}, t);
+// sparkle burst for a <sparkles> macro: stars fly out, spin and vanish
+const sparkle = (id, t, n = 6, dist = 110) => {
+  for (let k = 0; k < n; k++) {
+    const a = k / n * 6.283 + .4;
+    tl.fromTo(`#${id}-${k}`, {x: 0, y: 0, scale: 0, rotation: 0}, {x: Math.round(Math.cos(a) * dist), y: Math.round(Math.sin(a) * dist), scale: 1.2, rotation: 90, duration: .22, ease: "power2.out"}, t);
+    tl.to(`#${id}-${k}`, {scale: 0, duration: .14, ease: "power1.in"}, t + .22);
+  }
+};
+// letter-by-letter typing for <span>s with ids `${id}-0..n-1` (about 2 frames a character)
+const typeOn = (id, t, n, per = .07) => { for (let k = 0; k < n; k++) tl.set(`#${id}-${k}`, {opacity: 1}, t + k * per); };
+
+    tl.fromTo("#s02-cam", {scale: 1.0}, {scale: 1.05, duration: D - 0.0, ease: "sine.inOut"}, 0);
+    tl.fromTo("#s02-cam", {x: 700}, {x: 0, duration: .26, ease: "power3.out"}, 0);
+
+drop("#s02-box", at("kit"), -400, -6);
+tl.set("#s02-hint", {opacity: 0}, at("PAPER"));
+typeOn("s02-k", at("PAPER"), 5, .08);
+tl.fromTo("#s02-post", {scale: 1}, {scale: .86, duration: .07, yoyo: true, repeat: 1}, at("PAPER") + .5);
+pop("#s02-reply", at("yours"), -6);
+tl.to("#s02-crit-armR", {rotation: -150, duration: .2, ease: "back.out(2)"}, at("yours"));
+smile("s02-crit", at("yours"));
+bob("#s02-crit", 0, D, 4);
+
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: HyperFrames build path
+
+- `hyperframes/`: build a papercut reel as a HyperFrames (HTML + GSAP) video. `new_episode.sh` scaffolds `<episode>/hyperframes/`;
+  `tools/vo.py` joins the VO lines and word-times them (ASR, or spread by length for placeholder lines); `tools/build.py` writes
+  the scenes, taped banner with boil, torn-tag captions, frame-0 cover title, grain and `cues.json` from `hf-episode.json` and
+  `scenes/*.html`; `tools/audio.sh` renders the bed and SFX with the existing Web Audio engine. Scene files get the paper kit
+  (`kit/paper.css`, `kit/helpers.js`) and macros for the critter, certificates, sparkles, typing and sound cues.
+- `examples/hello-reel-hf`: the hello reel on that path. Passes `hyperframes check` (two expected warnings) and renders.
+- `papercut-build` picks a renderer: Remotion (default), HyperFrames, or Kinetograph for either project.
+
 ## 0.1.0: first public release
 
 What ships.

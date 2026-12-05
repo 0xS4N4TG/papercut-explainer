@@ -1,0 +1,13 @@
+{
+ "title": "Hello reel (HyperFrames)",
+ "bed": "marimba-Am-120",
+ "lead": 0.2,
+ "gap": 0.22,
+ "gaps": {"l1_hook": 0.2},
+ "tail": 1.2,
+ "cover": {"lines": [["ALL", "CUT"], ["PAPER"]], "hot": ["PAPER"]},
+ "scenes": [
+  {"id": "s01", "line": "l1_hook", "backdrop": "garage-workshop", "banner": null, "camera": {"to": 1.08, "origin": "50% 45%", "pushOut": 0.3}},
+  {"id": "s02", "line": "l2_cta", "backdrop": "cafe", "banner": "FREE AND OPEN SOURCE", "camera": {"to": 1.05, "slideIn": 700}}
+ ]
+}

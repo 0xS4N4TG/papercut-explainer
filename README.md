@@ -9,13 +9,13 @@ Make short vertical explainer reels that look like layered construction paper, w
 This repo is two things that work together:
 
 - **Nine agent skills** (the open `SKILL.md` format, so they load in most coding agents; see [Works with](#works-with)) that run the whole pipeline: strategy, hook, script, storyboard, voice, build, QA, and an installer. Ask for a reel, or run one stage on its own.
-- **A Remotion library** the skills build on: a paper-cut component kit, 24 backdrops, 17 camera moves, 10 scene transitions, film-look layers, 79 sound effects and 8 music beds, plus the scripts that tie them into an episode.
+- **A Remotion library** the skills build on: a paper-cut component kit, 24 backdrops, 17 camera moves, 10 scene transitions, film-look layers, 79 sound effects and 8 music beds, plus the scripts that tie them into an episode. A second build path makes the same reel as a [HyperFrames](https://github.com/heygen-com/hyperframes) HTML video, and [Kinetograph](https://github.com/0xS4N4TG/kinetograph) renders either one without a browser (see [Renderers](#renderers)).
 
-You describe the video ("explain this repo in 25 seconds"). The skills research it, write a script on a fixed spoken spine, plan every camera move and cut, make or fake the voiceover, and build the scenes in Remotion. You review stills and the final cut.
+You describe the video ("explain this repo in 25 seconds"). The skills research it, write a script on a fixed spoken spine, plan every camera move and cut, make or fake the voiceover, and build the scenes in Remotion or HyperFrames. You review stills and the final cut.
 
 ## Contents
 
-[What is in the box](#what-is-in-the-box) · [Install](#install) · [Use it](#use-it) · [Examples](#examples) · [How the workflow runs](#how-the-workflow-runs) · [Voice](#voice) · [Customising](#customising) · [Requirements](#requirements) · [Cost](#cost) · [Troubleshooting](#troubleshooting) · [Limits](#limits) · [Star history](#star-history) · [Licence](#licence)
+[What is in the box](#what-is-in-the-box) · [Install](#install) · [Use it](#use-it) · [Examples](#examples) · [Renderers](#renderers) · [How the workflow runs](#how-the-workflow-runs) · [Voice](#voice) · [Customising](#customising) · [Requirements](#requirements) · [Cost](#cost) · [Troubleshooting](#troubleshooting) · [Limits](#limits) · [Star history](#star-history) · [Licence](#licence)
 
 ## What is in the box
 
@@ -31,6 +31,7 @@ You describe the video ("explain this repo in 25 seconds"). The skills research 
 | Kit | 188 exports in `library/papercut/kit`: paper primitives (`Paper`, `Slab`, `Disc`, `Pill`, `Card`), a base critter with accessories, prop sets, rough UI rebuilds, a comment-keyword CTA scene |
 | Sound | 79 synthesised SFX and 8 music beds, picked by name, rendered with Web Audio (no audio files to license) |
 | Tools | scaffold, cue sheets, cached renders, QA contact sheets, catalog generator, placeholder narration, optional local TTS setup |
+| HyperFrames path | `library/hyperframes/`: paper CSS and GSAP helpers, critter and certificate macros, a generator that writes the scenes, banner, captions and sound cues from the voice timing ([README](library/hyperframes/README.md)) |
 
 Each camera move and cut, with its props and when to use it, is in [`library/papercut/CATALOG.md`](library/papercut/CATALOG.md) (sections `paper/camera.tsx` and `paper/transitions.tsx`).
 
@@ -167,6 +168,7 @@ If a stage needs more than you installed, the skill says so in one line and hand
 | Example | What it is |
 |---|---|
 | [`examples/hello-reel`](examples/hello-reel) | A two-scene reel that runs through the real pipeline: script, placeholder narration, plan, scenes, SFX cues. It is what `library/tools/selftest.sh` builds and what the GIF above shows. |
+| [`examples/hello-reel-hf`](examples/hello-reel-hf) | The hello reel rebuilt on the HyperFrames path: `hf-episode.json`, two scene files, silent placeholder voice. `python3 library/hyperframes/tools/build.py examples/hello-reel-hf/hyperframes`, then `npx hyperframes preview` in that folder. |
 | [`examples/paper-trail`](examples/paper-trail) | Every file one episode produces, for an invented product: BRIEF and facts with sources, HOOK block, script on the 10-beat spine, storyboard with camera and cut table, `episode.json`, cue sheet, `voice.json`. Read it to see what each stage hands the next. |
 | [`examples/prompts.md`](examples/prompts.md) | Copy-paste prompts for every skill and for common edits. |
 
@@ -177,6 +179,19 @@ library/tools/selftest.sh ~/papercut-test     # builds it in a folder you keep
 cd ~/papercut-test/series/episodes/01-selftest/papercut
 npx remotion studio                            # scrub it
 ```
+
+## Renderers
+
+The skills plan the reel the same way whatever renders it. Only `papercut-build` changes:
+
+| | Remotion (default) | HyperFrames | Kinetograph |
+|---|---|---|---|
+| What it is | React components rendered in headless Chrome | HTML + GSAP compositions rendered in headless Chrome ([HyperFrames](https://github.com/heygen-com/hyperframes), by HeyGen) | A programmatic video engine for agents: Node runs the project, a Rust GPU compositor draws every frame, no browser ([Kinetograph](https://github.com/0xS4N4TG/kinetograph), from the same author as this repo) |
+| Papercut support | The full library: kit, prop sets, 17 camera moves, 10 transitions, film look | `library/hyperframes/`: paper props, critter, banner, torn-tag captions, cover title, camera push, the same backdrops and sound. No transitions or film-look layers yet | Renders Remotion projects and HyperFrames pages as they are, so either build above |
+| Edit in | Remotion Studio | HyperFrames Studio or desktop app, or any text editor | Kinetograph studio |
+| Render | `library/tools/render.sh` | `npx hyperframes render` | `npx kinetograph render <entry>` |
+
+Tell the agent which one ("build it in HyperFrames", "render it with Kinetograph"), or add a `renderer:` line to `SERIES.md`. The HyperFrames path is in [`library/hyperframes/README.md`](library/hyperframes/README.md); the agent-side steps are in [`skills/papercut-build/references/hyperframes.md`](skills/papercut-build/references/hyperframes.md).
 
 ## How the workflow runs
 
@@ -260,6 +275,8 @@ Projects keep a snapshot of the kit in `src/lib/`, so an old episode renders the
 | rsync | on `PATH` (kit sync) |
 | Python | 3.9+ for the tools; 3.10–3.12 for the voice venv (the installer uses `uv` if you have it, else `python3.12`/`3.11`/`3.10`) |
 | Chrome or Chromium | for the SFX and music render only (`CHROME_PATH` to override). Video renders use Remotion's own headless browser, downloaded on first render. |
+| HyperFrames path | Node 22+; the CLI runs pinned through `npx hyperframes@0.10.15` and brings its own browser. Word timing from real audio needs `faster-whisper` (the voice venv has it). |
+| Kinetograph | optional; Node 22+ and its prebuilt package (macOS Apple Silicon, Linux x64, Windows x64), per [its install notes](https://github.com/0xS4N4TG/kinetograph#install) |
 | Disk | about 0.7 GB per project for `node_modules` (shared by APFS cloning on macOS; plain copy elsewhere, or set `DONOR`); 4–6 GB for local voice |
 | A coding agent | any in [Works with](#works-with); the installer finds the ones you have (`--target`) |
 

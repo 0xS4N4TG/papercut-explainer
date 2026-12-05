@@ -1,0 +1,43 @@
+<template>
+  <style>
+@font-face { font-family: 'PC Archivo'; src: url('assets/fonts/archivo-black-400-latin.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'PC Fraunces'; src: url('assets/fonts/fraunces-900-latin.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'PC Inter'; src: url('assets/fonts/inter-800-latin.woff2') format('woff2'); font-weight: 800; }
+#root { position: absolute; inset: 0; pointer-events: none; }
+[data-composition-id="captions"] .cg { position: absolute; left: 0; top: 1118px; width: 900px; text-align: center; overflow: visible; }
+[data-composition-id="captions"] .tag { display: inline-block; margin: 0 7px; padding: 6px 22px 12px; background: #C9573C; color: #F3E6D3;
+  font-family: 'PC Fraunces', serif; font-weight: 900; line-height: 1; filter: drop-shadow(0 5px 4px rgba(0,0,0,.42)); clip-path: polygon(0 5%, 10% 0, 35% 4%, 60% 0, 85% 5%, 100% 0, 97% 50%, 100% 96%, 72% 100%, 48% 95%, 22% 100%, 0 96%, 3% 50%); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cg-0" class="cg" style="font-size:55px; opacity:0"><span id="cw-0-0" class="tag" style="transform: rotate(1.2deg) translateY(5px);">This</span><span id="cw-0-1" class="tag" style="transform: rotate(-3.7deg) translateY(3px);">whole</span><span id="cw-0-2" class="tag" style="transform: rotate(-4.8deg) translateY(-4px);">reel</span></div><div id="cg-1" class="cg" style="font-size:64px; opacity:0"><span id="cw-1-0" class="tag" style="transform: rotate(-2.7deg) translateY(2px);">is</span><span id="cw-1-1" class="tag" style="transform: rotate(-1.8deg) translateY(-2px);">cut</span><span id="cw-1-2" class="tag" style="transform: rotate(1.2deg) translateY(-5px);">paper</span></div><div id="cg-2" class="cg" style="font-size:52px; opacity:0"><span id="cw-2-0" class="tag" style="transform: rotate(2.3deg) translateY(-5px);">Watch</span><span id="cw-2-1" class="tag" style="transform: rotate(0.1deg) translateY(-3px);">the</span><span id="cw-2-2" class="tag" style="transform: rotate(-3.0deg) translateY(0px);">camera</span></div><div id="cg-3" class="cg" style="font-size:64px; opacity:0"><span id="cw-3-0" class="tag" style="transform: rotate(-0.6deg) translateY(-1px);">move</span></div><div id="cg-4" class="cg" style="font-size:64px; opacity:0"><span id="cw-4-0" class="tag" style="transform: rotate(-0.9deg) translateY(0px);">Want</span><span id="cw-4-1" class="tag" style="transform: rotate(-3.4deg) translateY(-4px);">the</span><span id="cw-4-2" class="tag" style="transform: rotate(1.3deg) translateY(2px);">kit</span></div><div id="cg-5" class="cg" style="font-size:49px; opacity:0"><span id="cw-5-0" class="tag" style="transform: rotate(0.3deg) translateY(4px);">Comment</span><span id="cw-5-1" class="tag" style="transform: rotate(1.1deg) translateY(4px);">PAPER</span><span id="cw-5-2" class="tag" style="transform: rotate(-2.7deg) translateY(3px);">and</span></div><div id="cg-6" class="cg" style="font-size:64px; opacity:0"><span id="cw-6-0" class="tag" style="transform: rotate(3.1deg) translateY(5px);">it’s</span><span id="cw-6-1" class="tag" style="transform: rotate(-1.8deg) translateY(-2px);">yours</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cw-0-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 0.200);
+tl.fromTo("#cw-0-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 0.529);
+tl.fromTo("#cw-0-2", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 0.940);
+tl.set("#cg-0", {opacity: 1, visibility: "visible"}, 0.200); tl.set("#cg-0", {opacity: 0, visibility: "hidden"}, 1.268);
+tl.fromTo("#cw-1-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 1.268);
+tl.fromTo("#cw-1-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 1.433);
+tl.fromTo("#cw-1-2", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 1.679);
+tl.set("#cg-1", {opacity: 1, visibility: "visible"}, 1.268); tl.set("#cg-1", {opacity: 0, visibility: "hidden"}, 2.172);
+tl.fromTo("#cw-2-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 2.172);
+tl.fromTo("#cw-2-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 2.583);
+tl.fromTo("#cw-2-2", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 2.829);
+tl.set("#cg-2", {opacity: 1, visibility: "visible"}, 2.172); tl.set("#cg-2", {opacity: 0, visibility: "hidden"}, 3.322);
+tl.fromTo("#cw-3-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 3.322);
+tl.set("#cg-3", {opacity: 1, visibility: "visible"}, 3.322); tl.set("#cg-3", {opacity: 0, visibility: "hidden"}, 4.153);
+tl.fromTo("#cw-4-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 4.153);
+tl.fromTo("#cw-4-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 4.472);
+tl.fromTo("#cw-4-2", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 4.711);
+tl.set("#cg-4", {opacity: 1, visibility: "visible"}, 4.153); tl.set("#cg-4", {opacity: 0, visibility: "hidden"}, 5.029);
+tl.fromTo("#cw-5-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 5.029);
+tl.fromTo("#cw-5-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 5.587);
+tl.fromTo("#cw-5-2", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 5.985);
+tl.set("#cg-5", {opacity: 1, visibility: "visible"}, 5.029); tl.set("#cg-5", {opacity: 0, visibility: "hidden"}, 6.224);
+tl.fromTo("#cw-6-0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 6.224);
+tl.fromTo("#cw-6-1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .12, ease: "back.out(3)"}, 6.542);
+tl.set("#cg-6", {opacity: 1, visibility: "visible"}, 6.224); tl.set("#cg-6", {opacity: 0, visibility: "hidden"}, 7.572);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

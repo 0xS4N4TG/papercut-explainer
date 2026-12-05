@@ -1,0 +1,31 @@
+<!-- s01 "This whole reel is cut paper. Watch the camera move." A sheet gets cut out by paper scissors, then a paper camera pops in. -->
+<div id="s01-sheet" class="pp" style="left:160px; top:700px; width:620px; height:380px; border-radius:6px; background:#EFE6D6;" data-layout-ignore>
+  <div class="abs" style="left:40px; top:40px; width:540px; height:300px; border:5px dashed #B9AE9C; border-radius:30px;"></div>
+  <div id="s01-cut" class="abs" style="left:40px; top:40px; width:540px; height:300px; border-radius:30px; background:#D67354; transform-origin: 0 50%;"></div>
+  <div class="t-serif abs" style="left:0; width:620px; top:150px; text-align:center; font-size:72px; color:#F3E6D3;">cut paper</div>
+</div>
+<div id="s01-scis" class="abs" style="left:90px; top:680px; width:170px; height:110px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:30px; width:120px; height:22px; border-radius:11px; background:#B1B9BC; transform: rotate(-14deg);"></div>
+  <div class="pp" style="left:0; top:52px; width:120px; height:22px; border-radius:11px; background:#8E9697; transform: rotate(14deg);"></div>
+  <div class="pp" style="left:110px; top:6px; width:56px; height:56px; border-radius:50%; border:14px solid #C9473D;"></div>
+  <div class="pp" style="left:110px; top:56px; width:56px; height:56px; border-radius:50%; border:14px solid #C9473D;"></div>
+</div>
+<div id="s01-cam2" class="abs" style="left:700px; top:1020px; width:260px; height:180px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:30px; width:260px; height:150px; border-radius:16px; background:#2E3235;"></div>
+  <div class="pp" style="left:30px; top:6px; width:70px; height:36px; border-radius:8px; background:#2E3235;"></div>
+  <div class="pp" style="left:80px; top:55px; width:100px; height:100px; border-radius:50%; background:#B1B9BC;"></div>
+  <div class="pp" style="left:100px; top:75px; width:60px; height:60px; border-radius:50%; background:#1C1B17;"></div>
+  <div class="abs" style="left:112px; top:84px; width:18px; height:12px; border-radius:50%; background:#F3EEE6; opacity:.8;"></div>
+</div>
+<critter id="s01-crit" x="30" y="960"></critter>
+<sfx at="cut" type="scratch"/>
+<sfx at="camera" type="pop"/>
+<script>
+pop("#s01-sheet", 0, -4, .24);
+tl.fromTo("#s01-cut", {scaleX: 0}, {scaleX: 1, duration: .7, ease: "power1.inOut"}, at("cut"));
+tl.fromTo("#s01-scis", {x: 0}, {x: 560, duration: .7, ease: "power1.inOut"}, at("cut"));
+wiggle("#s01-scis", at("cut"), at("cut") + .7, "rotation", 12, .14);
+pop("#s01-cam2", at("camera"), 12);
+alert("s01-crit", at("Watch"));
+bob("#s01-crit", 0, D, 4);
+</script>

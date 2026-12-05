@@ -1,0 +1,34 @@
+<!-- s02 "Want the kit? Comment PAPER and it's yours." A taped kit box, a phone that types PAPER and posts it. -->
+<div id="s02-box" class="abs" style="left:60px; top:620px; width:260px; height:220px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:40px; width:260px; height:180px; border-radius:6px; background:#B88A5A;"></div>
+  <div class="pp" style="left:-10px; top:20px; width:280px; height:44px; border-radius:6px; background:#CFA270;"></div>
+  <div class="abs" style="left:110px; top:20px; width:40px; height:200px; background:#C3B284; opacity:.85;"></div>
+  <div class="pill" style="left:58px; top:120px; font-size:26px;">THE KIT</div>
+</div>
+<div id="s02-phone" class="abs" style="left:380px; top:450px; width:440px; height:620px;" data-layout-ignore>
+  <div class="pp" style="left:0; top:0; width:440px; height:620px; border-radius:52px; background:#1C1B17;"></div>
+  <div class="pp" style="left:20px; top:22px; width:400px; height:576px; border-radius:38px; background:#F3EEE6; overflow:hidden">
+    <div class="abs" style="left:22px; top:40px; width:356px; height:240px; border-radius:16px; background:#293042;"></div>
+    <div class="t-serif abs" style="left:22px; width:356px; top:120px; text-align:center; font-size:58px; color:#F5C542;">cut paper</div>
+    <div id="s02-reply" class="abs t-inter" style="left:22px; top:306px; width:300px; padding:14px 20px; border-radius:20px; background:#E1D6C5; font-size:26px;">Here's the kit ✓</div>
+    <div class="abs" style="left:18px; top:484px; width:262px; height:66px; border-radius:33px; background:#fff; border:3px solid #CFC5B6;"></div>
+    <div id="s02-hint" class="abs t-inter" style="left:42px; top:503px; font-size:24px; color:#A59A89;">Add a comment…</div>
+    <div class="abs t-arch" style="left:42px; top:500px; font-size:34px;"><typed id="s02-k" text="PAPER"/></div>
+    <div id="s02-post" class="pp pill" style="left:290px; top:490px; background:#3968AD; color:#fff; font-size:24px;">Post</div>
+  </div>
+</div>
+<critter id="s02-crit" x="840" y="880"></critter>
+<sfx at="0" type="whip"/>
+<sfx at="kit" type="thud"/>
+<sfx at="PAPER" type="type"/>
+<sfx at="yours" type="chime"/>
+<script>
+drop("#s02-box", at("kit"), -400, -6);
+tl.set("#s02-hint", {opacity: 0}, at("PAPER"));
+typeOn("s02-k", at("PAPER"), 5, .08);
+tl.fromTo("#s02-post", {scale: 1}, {scale: .86, duration: .07, yoyo: true, repeat: 1}, at("PAPER") + .5);
+pop("#s02-reply", at("yours"), -6);
+tl.to("#s02-crit-armR", {rotation: -150, duration: .2, ease: "back.out(2)"}, at("yours"));
+smile("s02-crit", at("yours"));
+bob("#s02-crit", 0, D, 4);
+</script>

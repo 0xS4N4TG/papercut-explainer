@@ -1,0 +1,13 @@
+{
+ "title": "TITLE",
+ "bed": "marimba-G-116",
+ "lead": 0.1,
+ "gap": 0.14,
+ "gaps": {"l1_hook": 0.3},
+ "tail": 1.0,
+ "cover": {"lines": [["COVER", "TITLE"]], "hot": ["COVER"], "top": 330, "size": 116},
+ "scenes": [
+  {"id": "s01", "line": "l1_hook", "backdrop": "bank-vault", "banner": null, "camera": {"to": 1.07, "origin": "50% 42%", "pushOut": 0.3}},
+  {"id": "s02", "line": "l2_cta", "backdrop": "cafe", "banner": "ONE HARD FACT IN CAPS", "camera": {"to": 1.06, "slideIn": 700}}
+ ]
+}

@@ -1,0 +1,17 @@
+<!-- s01: props first (kit classes .pp .abs .pill .t-arch .t-inter .t-serif, macros <critter> <cert> <sparkles> <typed> <sfx>),
+     then one <script> of GSAP calls. Positions are static left/top; motion is transforms only. Ids are prefixed with the scene id.
+     Keep words and products inside x 120-888 and y 288-1248 (the area TikTok, Reels and Shorts leave clear). -->
+<div id="s01-card" class="pp" style="left:290px; top:640px; width:500px; height:300px; border-radius:24px; background:#EFE6D6;" data-layout-ignore>
+  <div class="t-arch abs" style="left:0; width:500px; top:96px; text-align:center; font-size:120px;">$0</div>
+</div>
+<div id="s01-pill" class="pp pill" style="left:420px; top:990px;">A PILL LABEL</div>
+<sparkles id="s01-sp" x="540" y="790" n="6"/>
+<critter id="s01-crit" x="60" y="800"></critter>
+<sfx at="0.2" type="pop"/>
+<script>
+pop("#s01-card", .2, -8);
+pop("#s01-pill", .6, 8);          // at("word") gives a spoken word's time in this scene
+sparkle("s01-sp", .3, 6, 180);
+alert("s01-crit", .25);
+bob("#s01-crit", .4, D, 4);
+</script>

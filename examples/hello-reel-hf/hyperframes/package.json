@@ -1,0 +1,11 @@
+{
+  "name": "papercut-hyperframes-episode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "snapshot": "npx --yes hyperframes@0.10.15 snapshot",
+    "render": "npx --yes hyperframes@0.10.15 render -q delivery -o out/reel.mp4"
+  }
+}

@@ -1,11 +1,21 @@
 ---
 name: papercut-build
-description: Build and render a papercut episode from a storyboard with the library. Scaffolds the project, builds scenes with parallel agents, assets and audio, renders the mp4, then harvests reusables. Use for "build the reel", "scaffold an episode", "rebuild scene 4", "render it".
+description: Build and render a papercut episode from a storyboard with the library, in Remotion (default) or HyperFrames, renderable with Kinetograph too. Scaffolds the project, builds scenes with parallel agents, assets and audio, renders the mp4, then harvests reusables. Use for "build the reel", "scaffold an episode", "rebuild scene 4", "render it".
 ---
 
 # Papercut build
 
-Build every episode on the library instead of writing a Remotion project from scratch. Read `library/README.md` once.
+Build every episode on the library instead of writing a project from scratch. Read `library/README.md` once.
+
+## Renderer
+
+| Renderer | When | Path |
+|---|---|---|
+| **Remotion** (default) | Everything in the kit: camera moves, scene transitions, film-look layers, prop sets | this file, steps 1-7 |
+| **HyperFrames** | The user asks for it, wants plain HTML to edit in the HyperFrames Studio or app, or a Kinetograph render of HTML | `references/hyperframes.md` (replaces steps 1-6) |
+| **Kinetograph** | The user asks for it: it renders either project above without a browser | build with one of the two, then render with `npx kinetograph render <entry>` |
+
+Ask only if the user named none and the series has no `renderer:` line in `SERIES.md`; default to Remotion.
 
 ## Preflight
 

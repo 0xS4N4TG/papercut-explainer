@@ -1,0 +1,162 @@
+<template>
+  <style>
+@font-face { font-family: 'PC Archivo'; src: url('assets/fonts/archivo-black-400-latin.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'PC Fraunces'; src: url('assets/fonts/fraunces-900-latin.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'PC Inter'; src: url('assets/fonts/inter-800-latin.woff2') format('woff2'); font-weight: 800; }
+#root { position: absolute; inset: 0; pointer-events: none; }
+[data-composition-id="banner"] #ban-strip { position: absolute; left: 70px; top: 290px; width: 940px; height: 118px; opacity: 0; }
+[data-composition-id="banner"] .ban-paper { position: absolute; inset: 0; background: #DACEC0; border-radius: 3px; filter: drop-shadow(0 6px 5px rgba(0,0,0,.4));
+  clip-path: polygon(0 6%, 4% 0, 12% 4%, 25% 0, 40% 5%, 55% 1%, 70% 5%, 86% 0, 96% 4%, 100% 0, 99% 50%, 100% 96%, 90% 100%, 74% 95%, 58% 100%, 41% 96%, 26% 100%, 12% 95%, 3% 100%, 0 94%, 1% 50%); }
+[data-composition-id="banner"] .ban-grain { position: absolute; inset: 0; background: url('assets/bg/grain.png') 0 0 / 512px; mix-blend-mode: multiply; opacity: .2; }
+[data-composition-id="banner"] .tape { position: absolute; width: 130px; height: 44px; background: #C3B284; opacity: .8; }
+[data-composition-id="banner"] .ban-txt { position: absolute; left: 50px; right: 50px; top: 0; height: 118px; display: flex; align-items: center; justify-content: center;
+  font-family: 'PC Archivo', sans-serif; color: #1C1B17; letter-spacing: -.01em; white-space: nowrap; }
+[data-composition-id="banner"] #cover { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; }
+[data-composition-id="banner"] .cov-line { margin-bottom: 18px; }
+[data-composition-id="banner"] .tag { display: inline-block; margin: 0 10px; padding: 8px 26px 14px; background: #C9573C; color: #F3E6D3;
+  font-family: 'PC Fraunces', serif; font-weight: 900; font-size: 116px; line-height: 1; filter: drop-shadow(0 6px 5px rgba(0,0,0,.4)); clip-path: polygon(0 5%, 10% 0, 35% 4%, 60% 0, 85% 5%, 100% 0, 97% 50%, 100% 96%, 72% 100%, 48% 95%, 22% 100%, 0 96%, 3% 50%); }
+  </style>
+  <div id="root" data-composition-id="banner" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cover"><div class="cov-line"><span class="tag cov" style="transform: rotate(-0.2deg);">ALL</span><span class="tag cov" style="transform: rotate(-1.5deg);">CUT</span></div><div class="cov-line"><span class="tag cov" style="transform: rotate(-2.5deg); background:#F5C542; color:#1C1B17;">PAPER</span></div></div>
+    <div id="ban-strip">
+      <div class="ban-paper"><div class="ban-grain"></div></div>
+      <div class="tape" style="left:-30px; top:-14px; transform: rotate(-32deg)"></div>
+      <div class="tape" style="right:-30px; top:-14px; transform: rotate(34deg)"></div>
+      <div id="ban-s02" class="ban-txt" style="font-size:46px; opacity:0">FREE AND OPEN SOURCE</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cover", {y: 0, opacity: 1}, {y: -40, opacity: 0, duration: .25, ease: "power2.in"}, 3.823);
+    tl.set("#cover", {visibility: "hidden"}, 4.073);
+    tl.set("#ban-strip", {opacity: 1}, 4.073);
+    tl.fromTo("#ban-strip", {scaleX: .2}, {scaleX: 1, duration: .2, ease: "back.out(2)"}, 4.073);
+    tl.set("#ban-s02", {opacity: 1}, 4.073); tl.set("#ban-s02", {opacity: 0}, 8.219);
+tl.fromTo("#ban-s02", {scale: .9}, {scale: 1, duration: .16, ease: "back.out(3)"}, 4.073);
+    tl.set("#ban-strip", {x: -0.15, y: 0.19, rotation: -0.83}, 0.000);
+tl.set("#ban-strip", {x: -0.11, y: 0.03, rotation: -0.97}, 0.067);
+tl.set("#ban-strip", {x: -1.01, y: 0.04, rotation: -0.95}, 0.133);
+tl.set("#ban-strip", {x: 0.94, y: -1.30, rotation: -1.08}, 0.200);
+tl.set("#ban-strip", {x: -1.31, y: 0.99, rotation: -0.92}, 0.267);
+tl.set("#ban-strip", {x: -1.47, y: 1.54, rotation: -0.81}, 0.333);
+tl.set("#ban-strip", {x: 0.49, y: 0.37, rotation: -1.14}, 0.400);
+tl.set("#ban-strip", {x: -1.55, y: 0.09, rotation: -1.18}, 0.467);
+tl.set("#ban-strip", {x: -0.99, y: -0.83, rotation: -1.19}, 0.533);
+tl.set("#ban-strip", {x: -0.12, y: -0.19, rotation: -0.86}, 0.600);
+tl.set("#ban-strip", {x: 0.06, y: 0.45, rotation: -1.00}, 0.667);
+tl.set("#ban-strip", {x: 0.52, y: -0.14, rotation: -1.09}, 0.733);
+tl.set("#ban-strip", {x: 1.59, y: 1.59, rotation: -0.86}, 0.800);
+tl.set("#ban-strip", {x: 0.66, y: -0.59, rotation: -1.11}, 0.867);
+tl.set("#ban-strip", {x: -0.68, y: -1.38, rotation: -0.89}, 0.933);
+tl.set("#ban-strip", {x: -0.32, y: 1.11, rotation: -1.05}, 1.000);
+tl.set("#ban-strip", {x: 1.47, y: 1.11, rotation: -1.20}, 1.067);
+tl.set("#ban-strip", {x: -0.93, y: 1.31, rotation: -1.01}, 1.133);
+tl.set("#ban-strip", {x: 1.54, y: -0.33, rotation: -1.17}, 1.200);
+tl.set("#ban-strip", {x: 0.41, y: 0.89, rotation: -1.09}, 1.267);
+tl.set("#ban-strip", {x: -1.32, y: -0.54, rotation: -0.81}, 1.333);
+tl.set("#ban-strip", {x: 0.83, y: -1.22, rotation: -1.10}, 1.400);
+tl.set("#ban-strip", {x: -1.28, y: -1.41, rotation: -0.88}, 1.467);
+tl.set("#ban-strip", {x: -1.03, y: 0.19, rotation: -1.02}, 1.533);
+tl.set("#ban-strip", {x: -0.99, y: 0.74, rotation: -1.15}, 1.600);
+tl.set("#ban-strip", {x: 0.46, y: -1.23, rotation: -1.03}, 1.667);
+tl.set("#ban-strip", {x: -0.92, y: -0.74, rotation: -0.81}, 1.733);
+tl.set("#ban-strip", {x: 0.97, y: -0.63, rotation: -0.85}, 1.800);
+tl.set("#ban-strip", {x: -0.93, y: -0.34, rotation: -0.86}, 1.867);
+tl.set("#ban-strip", {x: 0.45, y: -1.28, rotation: -0.80}, 1.933);
+tl.set("#ban-strip", {x: -0.92, y: -0.77, rotation: -0.89}, 2.000);
+tl.set("#ban-strip", {x: -0.55, y: -0.65, rotation: -1.17}, 2.067);
+tl.set("#ban-strip", {x: -1.31, y: 0.26, rotation: -1.10}, 2.133);
+tl.set("#ban-strip", {x: 0.32, y: -0.41, rotation: -1.02}, 2.200);
+tl.set("#ban-strip", {x: 1.47, y: -0.05, rotation: -0.97}, 2.267);
+tl.set("#ban-strip", {x: 1.17, y: -1.01, rotation: -1.14}, 2.333);
+tl.set("#ban-strip", {x: 1.31, y: 1.02, rotation: -1.10}, 2.400);
+tl.set("#ban-strip", {x: -0.99, y: 0.77, rotation: -0.82}, 2.467);
+tl.set("#ban-strip", {x: -0.97, y: 1.44, rotation: -0.85}, 2.533);
+tl.set("#ban-strip", {x: 0.33, y: -0.25, rotation: -1.16}, 2.600);
+tl.set("#ban-strip", {x: -1.48, y: 1.48, rotation: -1.10}, 2.667);
+tl.set("#ban-strip", {x: 0.65, y: -0.78, rotation: -0.87}, 2.733);
+tl.set("#ban-strip", {x: 0.31, y: -0.66, rotation: -1.13}, 2.800);
+tl.set("#ban-strip", {x: 0.71, y: -1.38, rotation: -1.11}, 2.867);
+tl.set("#ban-strip", {x: 0.19, y: 1.13, rotation: -0.95}, 2.933);
+tl.set("#ban-strip", {x: -0.70, y: 1.34, rotation: -1.12}, 3.000);
+tl.set("#ban-strip", {x: -1.55, y: -0.74, rotation: -1.02}, 3.067);
+tl.set("#ban-strip", {x: -1.41, y: -1.04, rotation: -1.05}, 3.133);
+tl.set("#ban-strip", {x: 0.23, y: -1.18, rotation: -1.06}, 3.200);
+tl.set("#ban-strip", {x: 1.25, y: 1.54, rotation: -0.94}, 3.267);
+tl.set("#ban-strip", {x: 0.61, y: 0.27, rotation: -1.14}, 3.333);
+tl.set("#ban-strip", {x: -1.49, y: -1.54, rotation: -0.84}, 3.400);
+tl.set("#ban-strip", {x: 0.64, y: 1.48, rotation: -1.19}, 3.467);
+tl.set("#ban-strip", {x: 0.44, y: -0.06, rotation: -0.91}, 3.533);
+tl.set("#ban-strip", {x: -0.58, y: 1.60, rotation: -1.17}, 3.600);
+tl.set("#ban-strip", {x: 0.15, y: 0.76, rotation: -0.84}, 3.667);
+tl.set("#ban-strip", {x: 0.76, y: 0.65, rotation: -0.88}, 3.733);
+tl.set("#ban-strip", {x: 1.33, y: -0.47, rotation: -0.93}, 3.800);
+tl.set("#ban-strip", {x: 1.28, y: 1.19, rotation: -1.03}, 3.867);
+tl.set("#ban-strip", {x: 0.93, y: 1.16, rotation: -0.97}, 3.933);
+tl.set("#ban-strip", {x: 0.40, y: -0.38, rotation: -0.97}, 4.000);
+tl.set("#ban-strip", {x: 0.35, y: -1.34, rotation: -0.94}, 4.067);
+tl.set("#ban-strip", {x: 1.58, y: 1.22, rotation: -0.91}, 4.133);
+tl.set("#ban-strip", {x: -0.36, y: 0.75, rotation: -0.97}, 4.200);
+tl.set("#ban-strip", {x: -0.19, y: 1.08, rotation: -1.17}, 4.267);
+tl.set("#ban-strip", {x: 0.80, y: -1.50, rotation: -0.96}, 4.333);
+tl.set("#ban-strip", {x: -0.06, y: -0.86, rotation: -0.92}, 4.400);
+tl.set("#ban-strip", {x: -0.01, y: 0.37, rotation: -0.83}, 4.467);
+tl.set("#ban-strip", {x: -0.78, y: -1.56, rotation: -1.08}, 4.533);
+tl.set("#ban-strip", {x: 0.57, y: -0.95, rotation: -1.13}, 4.600);
+tl.set("#ban-strip", {x: 1.30, y: 0.51, rotation: -1.02}, 4.667);
+tl.set("#ban-strip", {x: 1.25, y: -0.55, rotation: -0.93}, 4.733);
+tl.set("#ban-strip", {x: -0.96, y: -0.22, rotation: -0.88}, 4.800);
+tl.set("#ban-strip", {x: 1.33, y: 1.22, rotation: -1.05}, 4.867);
+tl.set("#ban-strip", {x: 0.27, y: -0.59, rotation: -1.15}, 4.933);
+tl.set("#ban-strip", {x: -0.01, y: 1.08, rotation: -0.86}, 5.000);
+tl.set("#ban-strip", {x: 0.68, y: 1.44, rotation: -1.09}, 5.067);
+tl.set("#ban-strip", {x: -1.06, y: -0.16, rotation: -1.09}, 5.133);
+tl.set("#ban-strip", {x: -0.91, y: -0.28, rotation: -0.95}, 5.200);
+tl.set("#ban-strip", {x: -0.02, y: -0.59, rotation: -0.86}, 5.267);
+tl.set("#ban-strip", {x: 1.54, y: -0.15, rotation: -1.17}, 5.333);
+tl.set("#ban-strip", {x: -1.50, y: 1.19, rotation: -1.18}, 5.400);
+tl.set("#ban-strip", {x: 0.67, y: 0.23, rotation: -1.08}, 5.467);
+tl.set("#ban-strip", {x: 0.93, y: -1.54, rotation: -1.15}, 5.533);
+tl.set("#ban-strip", {x: -0.14, y: -1.52, rotation: -0.87}, 5.600);
+tl.set("#ban-strip", {x: -0.84, y: -1.15, rotation: -1.18}, 5.667);
+tl.set("#ban-strip", {x: 0.41, y: -0.17, rotation: -0.95}, 5.733);
+tl.set("#ban-strip", {x: 0.50, y: 0.98, rotation: -0.82}, 5.800);
+tl.set("#ban-strip", {x: 0.59, y: -0.96, rotation: -1.01}, 5.867);
+tl.set("#ban-strip", {x: -1.03, y: -1.57, rotation: -1.01}, 5.933);
+tl.set("#ban-strip", {x: 0.69, y: -1.03, rotation: -1.09}, 6.000);
+tl.set("#ban-strip", {x: -0.49, y: 0.63, rotation: -0.99}, 6.067);
+tl.set("#ban-strip", {x: 0.37, y: 0.82, rotation: -1.04}, 6.133);
+tl.set("#ban-strip", {x: 0.93, y: 1.30, rotation: -1.17}, 6.200);
+tl.set("#ban-strip", {x: 1.38, y: 0.71, rotation: -1.15}, 6.267);
+tl.set("#ban-strip", {x: -0.15, y: 0.40, rotation: -0.84}, 6.333);
+tl.set("#ban-strip", {x: -0.39, y: 0.22, rotation: -0.85}, 6.400);
+tl.set("#ban-strip", {x: 0.95, y: 1.42, rotation: -1.01}, 6.467);
+tl.set("#ban-strip", {x: 0.48, y: -0.94, rotation: -0.91}, 6.533);
+tl.set("#ban-strip", {x: 1.02, y: 0.45, rotation: -0.91}, 6.600);
+tl.set("#ban-strip", {x: -0.92, y: 1.28, rotation: -0.81}, 6.667);
+tl.set("#ban-strip", {x: 1.53, y: 0.12, rotation: -0.88}, 6.733);
+tl.set("#ban-strip", {x: -0.57, y: 1.31, rotation: -0.86}, 6.800);
+tl.set("#ban-strip", {x: -0.48, y: -1.34, rotation: -1.02}, 6.867);
+tl.set("#ban-strip", {x: 0.16, y: 0.86, rotation: -1.01}, 6.933);
+tl.set("#ban-strip", {x: -1.51, y: 0.99, rotation: -1.17}, 7.000);
+tl.set("#ban-strip", {x: 0.96, y: -1.05, rotation: -1.07}, 7.067);
+tl.set("#ban-strip", {x: 0.92, y: -1.15, rotation: -1.14}, 7.133);
+tl.set("#ban-strip", {x: 0.05, y: 0.72, rotation: -0.86}, 7.200);
+tl.set("#ban-strip", {x: 0.61, y: 1.43, rotation: -1.00}, 7.267);
+tl.set("#ban-strip", {x: 1.44, y: -1.32, rotation: -1.11}, 7.333);
+tl.set("#ban-strip", {x: 0.09, y: -0.67, rotation: -0.91}, 7.400);
+tl.set("#ban-strip", {x: 0.44, y: 0.07, rotation: -0.86}, 7.467);
+tl.set("#ban-strip", {x: 0.19, y: -0.60, rotation: -1.05}, 7.533);
+tl.set("#ban-strip", {x: 1.10, y: 1.28, rotation: -1.12}, 7.600);
+tl.set("#ban-strip", {x: 1.12, y: 1.50, rotation: -0.99}, 7.667);
+tl.set("#ban-strip", {x: 0.23, y: -0.96, rotation: -0.99}, 7.733);
+tl.set("#ban-strip", {x: 0.01, y: 0.34, rotation: -1.19}, 7.800);
+tl.set("#ban-strip", {x: 1.50, y: 0.05, rotation: -1.04}, 7.867);
+tl.set("#ban-strip", {x: 0.96, y: 0.20, rotation: -1.00}, 7.933);
+tl.set("#ban-strip", {x: 0.61, y: -1.39, rotation: -0.98}, 8.000);
+tl.set("#ban-strip", {x: -0.28, y: 1.46, rotation: -0.83}, 8.067);
+tl.set("#ban-strip", {x: -0.74, y: -0.09, rotation: -1.15}, 8.133);
+tl.set("#ban-strip", {x: -0.21, y: 1.01, rotation: -0.84}, 8.200);
+    window.__timelines["banner"] = tl;
+  </script>
+</template>

@@ -1,0 +1,10 @@
+hyperframes/.vo_tmp/
+hyperframes/.hyperframes/
+hyperframes/out/
+hyperframes/renders/
+hyperframes/assets/bg/
+hyperframes/assets/fonts/
+hyperframes/assets/audio/
+narration/voice/
+narration/timing_narrator.js
+hyperframes/assets/vo/
