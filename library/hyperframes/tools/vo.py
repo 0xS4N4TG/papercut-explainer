@@ -95,9 +95,14 @@ for ln, p in zip(script, parts):
         sw = [NUMS.get(norm(w), norm(w)) for w in words]
         hw = [NUMS.get(norm(w.word), norm(w.word)) for w in heard]
         times = [None] * len(words)
-        for blk in difflib.SequenceMatcher(a=sw, b=hw, autojunk=False).get_matching_blocks():
-            for k in range(blk.size):
-                times[blk.a + k] = (heard[blk.b + k].start, heard[blk.b + k].end)
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=sw, b=hw, autojunk=False).get_opcodes():
+            if tag == "equal":
+                for k in range(i2 - i1):
+                    times[i1 + k] = (heard[j1 + k].start, heard[j1 + k].end)
+            elif tag == "replace":   # ASR split or respelled these ("my-tool" -> "my tool", "9:16" -> "9x16", a spelled-out
+                s0, s1 = heard[j1].start, heard[j2 - 1].end   # keyword): they share the span it heard, by word length
+                for k, (a0, a1) in zip(range(i1, i2), spread(words[i1:i2], s1 - s0)):
+                    times[k] = (s0 + a0, s0 + a1)
         known = [(i, x) for i, x in enumerate(times) if x] or [(0, (0.0, 0.3))]
         for i in range(len(words)):  # interpolate words ASR missed between known neighbours
             if times[i]:

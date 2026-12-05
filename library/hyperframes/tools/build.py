@@ -39,7 +39,8 @@ C.update(EP.get("colors", {}))
 os.makedirs(os.path.join(P, "assets", "bg"), exist_ok=True)
 os.makedirs(os.path.join(P, "assets", "fonts"), exist_ok=True)
 os.makedirs(os.path.join(P, "compositions"), exist_ok=True)
-for f in ("archivo-black-400-latin.woff2", "fraunces-900-latin.woff2", "inter-800-latin.woff2", "LICENSES.txt"):
+FACES = (("PC Archivo", "archivo-black-400", 400), ("PC Fraunces", "fraunces-900", 900), ("PC Inter", "inter-800", 800))
+for f in [f"{stem}-{sub}.woff2" for _, stem, _ in FACES for sub in ("latin", "latin-ext")] + ["LICENSES.txt"]:
     shutil.copy(os.path.join(PAPERCUT, "public", "fonts", f), os.path.join(P, "assets", "fonts", f))
 shutil.copy(os.path.join(PAPERCUT, "public", "bg", "grain.png"), os.path.join(P, "assets", "bg", "grain.png"))
 for s in SCENES:
@@ -50,9 +51,12 @@ for s in SCENES:
             sys.exit(f"backdrop {s['backdrop']!r}: not in assets/bg/ or the library (library/papercut/public/bg/backdrops)")
         shutil.copy(src, dst)
 
-FONTS = """@font-face { font-family: 'PC Archivo'; src: url('assets/fonts/archivo-black-400-latin.woff2') format('woff2'); font-weight: 400; }
-@font-face { font-family: 'PC Fraunces'; src: url('assets/fonts/fraunces-900-latin.woff2') format('woff2'); font-weight: 900; }
-@font-face { font-family: 'PC Inter'; src: url('assets/fonts/inter-800-latin.woff2') format('woff2'); font-weight: 800; }"""
+# latin first, then latin-ext limited to its own range, so \u20b9, \u20ac-neighbours and accented capitals don't fall back to a system font
+EXT_RANGE = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+FONTS = "\n".join(
+    f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{stem}-latin.woff2') format('woff2'); font-weight: {wt}; }}\n"
+    f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{stem}-latin-ext.woff2') format('woff2'); font-weight: {wt}; unicode-range: {EXT_RANGE}; }}"
+    for fam, stem, wt in FACES)
 
 # ---------------------------------------------------------------- scene slots: cut just before each line's first sound
 slots = {}
@@ -151,7 +155,7 @@ for i, s in enumerate(SCENES):
     out = f"""<template>
   <style>
 {FONTS}
-#root {{ position: absolute; inset: 0; overflow: hidden; background: #1a1714; }}
+#root {{ position: absolute; inset: 0; overflow: hidden; background: {"transparent" if cam["slideIn"] else "#1a1714"}; }}
 {CSS.replace("SCOPE", scope).replace("SID", sid)}
 {s.get("css", "")}
   </style>
@@ -300,6 +304,12 @@ hosts = "\n      ".join(
     f'<div id="{s["id"]}" data-composition-id="{s["id"]}" data-composition-src="compositions/{s["id"]}.html" data-start="{slots[s["id"]][0]}" '
     f'data-duration="{slots[s["id"]][1]}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:1"></div>'
     for s in SCENES)
+# a scene that slides in uncovers what is under it for a few frames: keep the previous set's backdrop there, not black
+SLIDE = 0.3
+unders = "\n      ".join(
+    f'<img id="{s["id"]}-under" class="clip" src="assets/bg/{SCENES[i - 1]["backdrop"]}.jpg" alt="" data-start="{slots[s["id"]][0]}" '
+    f'data-duration="{min(SLIDE, slots[s["id"]][1])}" data-track-index="0" data-layout-ignore style="position:absolute; left:0; top:0; width:{W}px; height:{H}px; z-index:0" />'
+    for i, s in enumerate(SCENES) if i and s.get("camera", {}).get("slideIn"))
 grain_js, rg, t = [], random.Random(5), 0.0
 while t < TOTAL:
     grain_js.append(f'tl.set("#grain-img", {{x: {rg.randint(-200, 0)}, y: {rg.randint(-200, 0)}}}, {t:.3f});')
@@ -325,6 +335,7 @@ index = f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+      {unders}
       {hosts}
       <div id="banner" data-composition-id="banner" data-composition-src="compositions/banner.html" data-start="0" data-duration="{TOTAL}"
         data-track-index="2" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:3"></div>

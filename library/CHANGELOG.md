@@ -9,6 +9,10 @@
   (`kit/paper.css`, `kit/helpers.js`) and macros for the critter, certificates, sparkles, typing and sound cues.
 - `hyperframes/kit/helpers.js`: 12-principles helpers (`hopA`, `slam`, `dart`, `swing`, `trail`, `toss`, `punch`, `glide`, `blink`, `blinks`,
   `drift`, `look`, `cheer`), mapped to the principles in `hyperframes/README.md`.
+- `hyperframes/tools/build.py`: loads the latin-ext font subsets too (the rupee sign and accented capitals no longer fall back to a
+  system font); a scene with `slideIn` now slides over the previous set's backdrop, where it used to show two dark frames.
+- `hyperframes/tools/vo.py`: words the ASR splits or respells ("my-tool", "9:16", a spelled-out keyword) share the span it
+  heard, so events keyed to them land on the sound.
 - `examples/hello-reel-hf`: the hello reel on that path. Passes `hyperframes check` (two expected warnings) and renders.
 - `papercut-build` picks a renderer: Remotion (default), HyperFrames, or Kinetograph for either project.
 
