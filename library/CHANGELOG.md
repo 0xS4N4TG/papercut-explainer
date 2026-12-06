@@ -16,6 +16,8 @@
   system font); a scene with `slideIn` now slides over the previous set's backdrop, where it used to show two dark frames.
 - `hyperframes/tools/vo.py`: words the ASR splits or respells ("my-tool", "9:16", a spelled-out keyword) share the span it
   heard, so events keyed to them land on the sound.
+- `voice/narrate.py`: a retake round (`TAKE0=n`) now uses new seeds; it reused the first round's seeds, so retakes of an unchanged
+  line came out as the same audio.
 - `examples/hello-reel-hf`: the hello reel on that path. Passes `hyperframes check` (two expected warnings) and renders.
 - `papercut-build` picks a renderer: Remotion (default), HyperFrames, or Kinetograph for either project.
 

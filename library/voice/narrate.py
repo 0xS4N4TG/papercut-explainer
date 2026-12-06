@@ -32,7 +32,7 @@ for ln in lines:
     if only and ln["id"] not in only: continue
     if spk and ln.get("speaker") != spk: continue
     for k in range(takes):
-        torch.manual_seed(base + 31 * k); t = time.time()
+        torch.manual_seed(base + 31 * (k + t0)); t = time.time()
         kw = dict(text=os.environ.get("TTS_TEXT") or ln.get("tts", ln["text"]), language=V.get("language", "English"), max_new_tokens=samp.get("max_new_tokens", 1536),
                   do_sample=True, temperature=samp.get("temperature", 0.8), top_p=samp.get("top_p", 0.9))
         if clone: wavs, sr = model.generate_voice_clone(voice_clone_prompt=prompt, non_streaming_mode=True, **kw)
