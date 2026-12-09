@@ -181,6 +181,7 @@ def validate(path: Path) -> None:
             for layer_name in required_layers:
                 if not layers.get(layer_name):
                     fail(sid + ": parallax layer is missing " + layer_name)
+            for layer_name in required_layers:
                 layer_path = check_public_file(
                     project, layers[layer_name], sid + " parallax." + layer_name
                 )
