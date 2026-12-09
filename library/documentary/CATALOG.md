@@ -9,8 +9,10 @@
 | LowerThird | Person, role, location, date or institution identifier |
 | CaptionOverlay | Word/phrase captions from timed caption data |
 | MapRoute | Animated SVG route and endpoint marker |
+| ParallaxPlate | Frame-driven 2.5D motion across background, midground and foreground layers |
 | SceneFade | Fade to/from black |
 | DocumentaryScene | Typed scene renderer for documentary visual kinds |
+| Blender camera rig | Real camera translation keyframes over prepared 3D environments |
 
 Camera moves: push-in to guide attention; pull-back to reveal context; pan-left/pan-right across a wide sourced plate or map; static for documents, inscriptions and data.
 
