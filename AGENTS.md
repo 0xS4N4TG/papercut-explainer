@@ -1,23 +1,21 @@
-# papercut-explainer: notes for coding agents
+# Instructions for coding agents
 
-This repo makes short vertical explainer reels that look like layered construction paper. It is nine Agent Skills plus a
-Remotion library. If your harness loads skills from `.agents/skills` or `skills/` (most do), they are already available here.
-If it does not, read the matching `skills/<name>/SKILL.md` yourself when a request fits its description.
+This repository creates research-first documentary videos. Read the matching Agent Skill in skills/ before acting.
 
-| Skill | Use it when the user wants to |
+| Skill | Use |
 |---|---|
-| `papercut-explainer` | make a reel end to end, or does not say which stage; it routes to the rest |
-| `papercut-strategy` | decide what the reel should be: topic, format, audience, funnel, competitor study |
-| `papercut-hook` | write or fix the hook (five scored variants, frame-0 cover) |
-| `papercut-script` | turn a link into a researched script (75-95 words on a fixed spine) |
-| `papercut-storyboard` | storyboard a script: camera and cut table, scene by scene, before any code |
-| `papercut-voice` | voice the reel and time it to the picture |
-| `papercut-build` | build and render the episode from a storyboard with the library |
-| `papercut-qa` | check stills and the cut against the style and the storyboard |
-| `papercut-setup` | install or repair this repo's setup (`./install.sh --doctor` first) |
+| documentary-explainer | End-to-end production or routing |
+| documentary-strategy | Research question, thesis, audience and scope |
+| documentary-hook | Evidence-grounded opening |
+| documentary-script | Sourced narration and claim map |
+| documentary-storyboard | Scene plan, media, provenance, camera and timing |
+| documentary-voice | Narration and captions |
+| documentary-build | Remotion composition and rendering |
+| documentary-qa | Historical, rights, visual and technical audit |
+| documentary-setup | Installation and diagnostics |
 
-- Library path: `$PAPERCUT_LIB`, else `PAPERCUT_LIB=` in `~/.config/papercut-explainer/config.env`, else `./library` here.
-- Each skill reads the files the stage before it wrote, so you can stop after any stage.
-- Scene-building agent: `papercut-scene` (installed per harness by `install.sh`). With no subagent support, build the scenes yourself, one at a time.
-- Aider and other agents without skills support: `aider --read AGENTS.md`, then read the `SKILL.md` that fits.
-- Harness folders and models: `harnesses.sh` and the README's *Works with* section.
+The active visual system lives in library/documentary. Shared audio, voice and render utilities remain under library/audio, library/voice and library/tools. PAPERCUT_LIB is retained as a compatibility variable pointing to library/.
+
+The scene subagent is agents/documentary-scene.md. It may edit only files assigned by the lead agent.
+
+Every factual claim requires source IDs. Every media asset requires provenance and rights metadata. Never present AI images, reconstructions or reenactments as archival evidence. Preserve uncertainty rather than guessing.

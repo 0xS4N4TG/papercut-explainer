@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# papercut-explainer installer. Asks how much you want to set up, then does only that.
+# documentary-explainer installer. Asks how much you want to set up, then does only that.
 #
 #   ./install.sh                         interactive (asks for a mode)
 #   ./install.sh --mode standard --yes   no questions
@@ -24,7 +24,7 @@
 #                         the subagent goes in the sibling folder DIR/../agents
 #   --project DIR         install into DIR (that harness's project folders, e.g. DIR/.claude/skills,
 #                         DIR/.agents/skills) instead of user-wide
-#   --claude-model M      model for the papercut-scene subagent in Claude Code:
+#   --claude-model M      model for the documentary-scene subagent in Claude Code:
 #                         sonnet (default) | opus | haiku | inherit (use the session model) | a full model id
 #   --opencode-model M    model for it in opencode: inherit (default) | provider/model-id
 #   --agent-model T=M     the same for any other harness with file subagents (codex, gemini), e.g. codex=deepseek-flash
@@ -37,8 +37,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LIB="$ROOT/library"
-CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/papercut-explainer"
-DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/papercut-explainer"
+CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/documentary-explainer"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/documentary-explainer"
 export PAPERCUT_CONFIG="$CFG_DIR/config.env"
 . "$LIB/env.sh"
 export PAPERCUT_LIB="$LIB"   # this checkout wins over a stale path left in an older config file
@@ -119,8 +119,8 @@ ver_ge() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]; }   
 
 # The scene agent is written as a copy per harness, so the model is the user's choice and each format is right.
 # Claude Code, opencode, Codex and Gemini name models and tools differently; the repo keeps one source per format
-# family (agents/papercut-scene.md for Claude, agents/opencode/ for opencode) and derives the Codex and Gemini files.
-AGENT_MARK='papercut-explainer install.sh (generated)'
+# family (agents/documentary-scene.md for Claude, agents/opencode/ for opencode) and derives the Codex and Gemini files.
+AGENT_MARK='documentary-explainer install.sh (generated)'
 agent_with_model() {  # agent_with_model SRC MODEL: markdown, model line after name: (none for "inherit")
   awk -v model="$2" -v mark="$AGENT_MARK" '
     NR == 1 && $0 == "---" { fm = 1; print; next }
@@ -165,7 +165,7 @@ agent_render() {  # agent_render KIND SRC MODEL
 
 # ---------------------------------------------------------------- doctor
 doctor() {
-  say "papercut-explainer: status (target: $TARGET = ${TARGET_LIST[*]})"
+  say "documentary-explainer: status (target: $TARGET = ${TARGET_LIST[*]})"
   local n=0 t=0 L_SKILLS=0 L_STD=1 L_FULL=0
   local best=0 dir_n nskills misses=() complete=()
   for dir in "${SKILLS_DIRS[@]}"; do
@@ -200,8 +200,8 @@ doctor() {
     ok "voice: qwen-tts importable ($QWEN_TTS_PY)"
     if ls -d "$HOME"/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-*-CustomVoice >/dev/null 2>&1; then ok "voice: CustomVoice model cached"; L_FULL=1; else miss "voice: no CustomVoice model in the Hugging Face cache"; fi
   else miss "voice: qwen-tts not installed (optional; ./install.sh --mode custom --components tts)"; fi
-  for f in kit/paper/camera.tsx public/bg/backdrops/backdrops.json public/bg/textures/felt-fibre.mp4; do
-    [ -e "$LIB/papercut/$f" ] && ok "library: $f" || { bad "library file missing: $f"; L_STD=0; }
+  for f in kit/camera.tsx kit/grade.tsx template/src/DocumentaryVideo.tsx; do
+    [ -e "$LIB/documentary/$f" ] && ok "library: $f" || { bad "library file missing: $f"; L_STD=0; }
   done
   local level="none (skills not installed)"
   if [ $L_SKILLS = 1 ]; then level="Minimal"; [ $L_STD = 1 ] && level="Standard" && [ $L_FULL = 1 ] && level="Full"; fi
@@ -215,7 +215,7 @@ uninstall() {
     [ -n "$p" ] || continue
     if [ -L "$p" ]; then
       case "$(readlink "$p")" in "$ROOT"/*) run rm "$p"; ok "removed $p" ;; *) miss "kept $p (link points elsewhere)" ;; esac
-    elif [ -d "$p" ] && [ -f "$p/.papercut-installed" ]; then run rm -rf "$p"; ok "removed $p"
+    elif [ -d "$p" ] && [ -f "$p/.documentary-installed" ]; then run rm -rf "$p"; ok "removed $p"
     elif [ -f "$p" ] && { grep -q "$AGENT_MARK" "$p" 2>/dev/null || cmp -s "$p" "$ROOT/agents/$(basename "$p")" 2>/dev/null; }; then run rm "$p"; ok "removed $p"
     elif [ -e "$p" ]; then miss "kept $p (not an unmodified copy from this installer)"; fi
   done < "$rec"
@@ -230,7 +230,7 @@ uninstall() {
 if [ -z "$MODE" ]; then
   if interactive; then
     cat <<EOF
-${B}papercut-explainer setup${N}
+${B}documentary-explainer setup${N}
 
 How much do you want to set up?
 
@@ -343,14 +343,14 @@ step_skills() {
       if [ -L "$dst" ]; then
         run rm "$dst"
       elif [ -e "$dst" ]; then
-        if [ -f "$dst/.papercut-installed" ] || diff -rq "$src" "$dst" >/dev/null 2>&1; then
+        if [ -f "$dst/.documentary-installed" ] || diff -rq "$src" "$dst" >/dev/null 2>&1; then
           run rm -rf "$dst"   # an earlier --copy install or an identical copy (npx skills add): refresh it
         elif confirm "$dst exists and differs from this checkout. Back it up and replace?" y; then
           # backups live outside the skills folder, so agents do not load them as duplicate skills
           run mkdir -p "$bak"; run mv "$dst" "$bak/$s.$ts"; miss "backed up to $bak/$s.$ts"
         else miss "kept existing $s"; continue; fi
       fi
-      if [ "$COPY" = 1 ]; then run cp -R "$src" "$dst"; [ "$DRY" = 1 ] || touch "$dst/.papercut-installed"; else run ln -s "$src" "$dst"; fi
+      if [ "$COPY" = 1 ]; then run cp -R "$src" "$dst"; [ "$DRY" = 1 ] || touch "$dst/.documentary-installed"; else run ln -s "$src" "$dst"; fi
       [ "$DRY" = 1 ] || echo "$dst" >> "$CFG_DIR/installed.txt"
       ok "$s ($onedir)"
     done
@@ -430,7 +430,7 @@ if [ -n "$FAILED" ]; then bad "needs attention:$FAILED"; echo "After fixing, rer
 cat <<EOF
 
 Next: open your coding agent (Claude Code, opencode, Codex, Gemini CLI, Cursor ...) and say
-  "make a papercut explainer about <link>"
+  "make a documentary explainer about <link>"
 or run one stage on its own: "write a hook for ...", "storyboard this script", "set up the voice".
 
 Check the setup any time: ./install.sh --doctor [--target auto|all|claude,codex,...]

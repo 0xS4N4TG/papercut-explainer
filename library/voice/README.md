@@ -6,7 +6,7 @@ It is the least tested part of the library. It was written on an Apple Silicon M
 
 ## Setup
 
-`setup_tts.sh` builds a Python venv with `qwen-tts`, an ASR backend (mlx-whisper on Apple Silicon, faster-whisper elsewhere), librosa and soundfile. It downloads the model and writes `QWEN_TTS_PY` and `ASR_PY` into `~/.config/papercut-explainer/config.env`, which `env.sh` reads. Run `setup_tts.sh --help` for the options.
+`setup_tts.sh` builds a Python venv with `qwen-tts`, an ASR backend (mlx-whisper on Apple Silicon, faster-whisper elsewhere), librosa and soundfile. It downloads the model and writes `QWEN_TTS_PY` and `ASR_PY` into `~/.config/documentary-explainer/config.env`, which `env.sh` reads. Run `setup_tts.sh --help` for the options.
 
 By hand, install `qwen-tts torch soundfile librosa numpy` plus `mlx-whisper` or `faster-whisper` into one Python 3.10 to 3.12 environment, and point `QWEN_TTS_PY` and `ASR_PY` at it. You also need ffmpeg, and the `rubberband` command line tool if you set a `tempo` other than 1.0.
 

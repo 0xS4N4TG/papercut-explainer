@@ -8,7 +8,7 @@
 # Windsurf and OpenCode v1 have their own folders, so they get their own rows. Paths follow each vendor's docs
 # (checked 2026-10-17); only Claude Code and OpenCode 1.x have been run against this installer.
 #
-# Agent kind is the file format of the papercut-scene subagent:
+# Agent kind is the file format of the documentary-scene subagent:
 #   claude    markdown, Claude Code frontmatter (also read by Cursor, Copilot in VS Code and Goose from .claude/agents)
 #   opencode  markdown, opencode frontmatter (no `tools:`: opencode 1.x rejects Claude's comma list)
 #   codex     TOML (name, description, developer_instructions, model, model_reasoning_effort)

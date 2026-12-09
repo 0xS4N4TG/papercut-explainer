@@ -1,4 +1,4 @@
-# Shared environment for the papercut library scripts. Source it; do not execute it.
+# Shared environment for the documentary library scripts. Source it; do not execute it.
 #   . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"      (adjust the relative path)
 #
 # Reads the installer's config file, then fills defaults. Variables already set in the
@@ -8,9 +8,9 @@
 #   PAPERCUT_PY       python with numpy + Pillow (contact sheets, textures)   default: python3
 #   QWEN_TTS_PY       python with qwen-tts installed (voice/narrate)          default: python3
 #   ASR_PY            python with an ASR backend (voice/asr)                  default: python3
-#   PAPERCUT_CONFIG   config file path   default: ${XDG_CONFIG_HOME:-~/.config}/papercut-explainer/config.env
+#   PAPERCUT_CONFIG   config file path   default: ${XDG_CONFIG_HOME:-~/.config}/documentary-explainer/config.env
 
-_pc_cfg="${PAPERCUT_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/papercut-explainer/config.env}"
+_pc_cfg="${PAPERCUT_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/documentary-explainer/config.env}"
 
 if [ -f "$_pc_cfg" ]; then
   while IFS='=' read -r _k _v || [ -n "$_k" ]; do
