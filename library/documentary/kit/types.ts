@@ -10,5 +10,5 @@ export type DocumentarySceneSpec = {
 };
 export type DocumentaryEpisode = {
   comp: string; width?: number; height?: number; fps?: number; durationInFrames?: number;
-  scenes: DocumentarySceneSpec[]; audio?: {voiceover?: string; music?: string};
+  scenes: DocumentarySceneSpec[]; audio?: {voiceover?: string; music?: string; effects?: string; musicVolume?: number; effectsVolume?: number};
 };
