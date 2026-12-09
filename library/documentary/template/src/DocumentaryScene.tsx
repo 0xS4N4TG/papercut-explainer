@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, staticFile} from 'remotion';
-import {ArchiveFrame, CinematicCamera, FilmGrade, LowerThird, MapRoute, SceneFade, SourceLabel} from './lib/documentary';
+import {ArchiveFrame, CinematicCamera, FilmGrade, LowerThird, MapRoute, ParallaxPlate, SceneFade, SourceLabel} from './lib/documentary';
 import type {DocumentarySceneSpec} from './lib/documentary/types';
 
 const Placeholder: React.FC<{title?: string; subtitle?: string}> = ({title, subtitle}) => (
@@ -34,7 +34,9 @@ export const DocumentaryScene: React.FC<{
   const media = scene.asset ? staticFile(scene.asset) : undefined;
 
   let visual: React.ReactNode;
-  if (scene.kind === 'archival-video' && media) {
+  if (scene.kind === 'parallax' && scene.parallax) {
+    visual = <ParallaxPlate {...scene.parallax} durationInFrames={durationInFrames} move={scene.camera?.move} intensity={scene.camera?.intensity ?? 1} />;
+  } else if (scene.kind === 'archival-video' && media) {
     visual = <OffthreadVideo src={media} muted style={{width: '100%', height: '100%', objectFit: 'contain'}} />;
   } else if (scene.kind === 'archival-image' && scene.asset) {
     visual = (
@@ -55,7 +57,7 @@ export const DocumentaryScene: React.FC<{
     <AbsoluteFill style={{backgroundColor: '#080b0e'}}>
       <FilmGrade grain={scene.provenance === 'archival' ? 0.08 : 0.12} vignette={0.38}>
         <CinematicCamera
-          move={scene.camera?.move}
+          move={scene.kind === 'parallax' ? 'static' : scene.camera?.move}
           intensity={scene.camera?.intensity ?? 1}
           durationInFrames={durationInFrames}
         >

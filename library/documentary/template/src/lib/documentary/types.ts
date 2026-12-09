@@ -1,5 +1,5 @@
 export type Provenance = 'archival' | 'reconstruction' | 'reenactment' | 'illustration';
-export type SceneKind = 'archival-image' | 'archival-video' | 'reconstruction' | 'reenactment' | 'artifact' | 'map' | 'graphic';
+export type SceneKind = 'archival-image' | 'archival-video' | 'reconstruction' | 'reenactment' | 'artifact' | 'map' | 'parallax' | 'graphic';
 export type CameraMove = 'push-in' | 'pull-back' | 'pan-left' | 'pan-right' | 'static';
 
 export type DocumentarySceneSpec = {
@@ -16,6 +16,7 @@ export type DocumentarySceneSpec = {
   sourceCredit?: string;
   camera?: {move?: CameraMove; intensity?: number};
   route?: {path: string; start: [number, number]; end: [number, number]; color?: string};
+  parallax?: {background: string; midground: string; foreground: string};
 };
 
 export type DocumentaryEpisode = {

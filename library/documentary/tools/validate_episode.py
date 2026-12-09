@@ -12,7 +12,7 @@ from typing import Any
 
 VALID_KINDS = {
     "archival-image", "archival-video", "reconstruction",
-    "reenactment", "artifact", "map", "graphic",
+    "reenactment", "artifact", "map", "parallax", "graphic",
 }
 VALID_PROVENANCE = {"archival", "reconstruction", "reenactment", "illustration"}
 PLACEHOLDER_RIGHTS = {"todo", "tbd", "replace", "replace me", "unknown rights"}
@@ -172,6 +172,28 @@ def validate(path: Path) -> None:
             if by_path[relative].get("provenance") != provenance:
                 fail(sid + ": scene provenance does not match asset manifest")
             used_assets.add(relative)
+
+        if kind == "parallax":
+            layers = scene.get("parallax")
+            required_layers = ("background", "midground", "foreground")
+            if not isinstance(layers, dict):
+                fail(sid + ": parallax scene requires a parallax layer object")
+            for layer_name in required_layers:
+                if not layers.get(layer_name):
+                    fail(sid + ": parallax layer is missing " + layer_name)
+                layer_path = check_public_file(
+                    project, layers[layer_name], sid + " parallax." + layer_name
+                )
+                if layer_path not in by_path:
+                    fail(
+                        sid + ": parallax layer is missing from public/asset-manifest.json: "
+                        + layer_path
+                    )
+                if by_path[layer_path].get("provenance") != provenance:
+                    fail(sid + ": parallax layer provenance does not match the scene")
+                used_assets.add(layer_path)
+            if len({layers[name] for name in required_layers}) != len(required_layers):
+                fail(sid + ": background, midground and foreground must be separate layer files")
 
         if kind == "map":
             route = scene.get("route")

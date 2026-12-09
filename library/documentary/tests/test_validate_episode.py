@@ -105,6 +105,45 @@ class ValidateEpisodeTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("requires a route", result.stderr)
 
+    def test_parallax_layers_require_manifested_files_with_matching_provenance(self):
+        layer_paths = {
+            "background": "assets/parallax-background.png",
+            "midground": "assets/parallax-midground.png",
+            "foreground": "assets/parallax-foreground.png",
+        }
+        records = []
+        for index, (layer, path) in enumerate(layer_paths.items(), start=1):
+            (self.project / "public" / path).write_bytes(b"fixture")
+            records.append({
+                "id": "P00" + str(index),
+                "path": path,
+                "creator": "Documentary art department",
+                "title": layer.title() + " layer",
+                "representedDate": "Modern composite layer",
+                "rights": "Original production asset",
+                "provenance": "illustration",
+            })
+        self.write_manifest(records)
+        self.episode["scenes"][0].update({
+            "kind": "parallax",
+            "provenance": "illustration",
+            "parallax": layer_paths,
+        })
+        self.write_episode()
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_parallax_requires_all_three_layers(self):
+        self.episode["scenes"][0].update({
+            "kind": "parallax",
+            "provenance": "illustration",
+            "parallax": {"background": "assets/background.png"},
+        })
+        self.write_episode()
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing midground", result.stderr)
+
     def test_audio_reference_must_exist(self):
         self.episode["audio"]["voiceover"] = "vo/missing.wav"
         self.write_episode()
