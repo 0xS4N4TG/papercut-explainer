@@ -27,7 +27,7 @@ def read_json(path: Path, label: str):
 
 def read_vo_timing(path: Path):
     source = path.read_text(encoding="utf-8")
-    match = re.search(r"const\\s+VO\\s*=\\s*(\\{.*\\})\\s*;?\\s*$", source, re.S)
+    match = re.search(r"const\s+VO\s*=\s*(\{.*\})\s*;?\s*$", source, re.S)
     if not match:
         fail("timing file must contain a JSON 'const VO = {...};' block: " + str(path))
     try:

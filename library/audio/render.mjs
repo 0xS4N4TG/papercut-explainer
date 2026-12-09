@@ -30,7 +30,7 @@ const chromePath = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Co
   '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => p && existsSync(p));
 if (!chromePath) { console.error('No Chrome/Chromium found: set CHROME_PATH to the browser binary'); process.exit(1); }
 const tryReq = (base) => { try { return createRequire(base)('puppeteer-core'); } catch { return null; } };
-const puppeteer = tryReq(path.resolve('package.json')) || tryReq(path.join(LIB, '..', 'papercut', 'template', 'package.json'));
+const puppeteer = tryReq(path.resolve('package.json')) || tryReq(path.join(LIB, '..', 'documentary', 'template', 'package.json'));
 if (!puppeteer) { console.error('puppeteer-core not found: npm i -D puppeteer-core@24 in the project'); process.exit(1); }
 const browser = await puppeteer.launch({executablePath: chromePath, headless: true, args: process.getuid?.() === 0 ? ['--no-sandbox'] : []});
 const page = await browser.newPage();

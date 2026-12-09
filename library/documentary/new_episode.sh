@@ -57,6 +57,6 @@ with open(p, "w", encoding="utf-8") as f:
     f.write("\n")
 PY
 
-"$HERE/sync_kit.sh" "$PROJECT"
+bash "$HERE/sync_kit.sh" "$PROJECT"
 echo "Created $PROJECT. Add sourced narration and rights-cleared media before rendering."
 echo "Narration script: $EP/narration/script.json"

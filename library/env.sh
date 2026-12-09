@@ -46,7 +46,7 @@ documentary_find_chrome() {
   for p in "${CHROME_PATH:-}" "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
            /Applications/Chromium.app/Contents/MacOS/Chromium /usr/bin/google-chrome \
            /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser; do
-    if [ -n "$p" ] && [ -e "$p" ]; then printf '%s\\n' "$p"; return 0; fi
+    if [ -n "$p" ] && [ -e "$p" ]; then printf '%s\n' "$p"; return 0; fi
   done
   return 1
 }
