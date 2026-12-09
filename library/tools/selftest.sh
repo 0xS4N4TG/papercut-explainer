@@ -77,8 +77,22 @@ if [ ! -s "$PROJECT/out/selftest.png" ]; then
   exit 1
 fi
 
+say "render the complete H.264 documentary episode with audio"
+(
+  cd "$PROJECT"
+  npx remotion render src/index.ts DocumentarySelfTest out/selftest.mp4 --codec=h264 --log=error
+  ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 out/selftest.mp4 | grep -q '^h264,1920,1080
+
+  ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 out/selftest.mp4 | grep -q .
+)
+if [ ! -s "$PROJECT/out/selftest.mp4" ]; then
+  echo "documentary self-test failed: rendered MP4 is missing or empty" >&2
+  exit 1
+fi
+
 if [ "$KEEP" = 1 ]; then
-  say "ok; rendered image: $PROJECT/out/selftest.png"
+  say "ok; rendered still: $PROJECT/out/selftest.png"
+  say "ok; rendered video: $PROJECT/out/selftest.mp4"
 else
   say "ok"
 fi

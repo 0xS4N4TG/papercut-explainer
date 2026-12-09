@@ -37,6 +37,10 @@ jobs:
 
       - name: Check shell scripts
         run: |
+          test -x install.sh
+          test -x library/new_episode.sh
+          test -x library/documentary/new_episode.sh
+          test -x library/documentary/sync_kit.sh
           bash -n install.sh harnesses.sh library/env.sh library/new_episode.sh
           find library -name '*.sh' -print0 | xargs -0 -n1 bash -n
 
