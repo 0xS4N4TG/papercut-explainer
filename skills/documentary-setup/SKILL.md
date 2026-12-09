@@ -14,4 +14,4 @@ Commands:
     ./install.sh --mode standard --yes
     ./install.sh --mode full --yes
 
-Do not report a render as working until typecheck and render smoke tests pass. Use WSL for shell scripts on Windows. PAPERCUT_LIB remains a compatibility variable pointing at library/.
+Do not report a render as working until typecheck and render smoke tests pass. Use WSL for shell scripts on Windows. Use DOCUMENTARY_LIB for the active library path. PAPERCUT_LIB is exported only as a backwards-compatible alias for shared legacy voice/audio utilities.

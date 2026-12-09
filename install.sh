@@ -39,9 +39,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LIB="$ROOT/library"
 CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/documentary-explainer"
 DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/documentary-explainer"
-export PAPERCUT_CONFIG="$CFG_DIR/config.env"
+export DOCUMENTARY_CONFIG="$CFG_DIR/config.env"
 . "$LIB/env.sh"
-export PAPERCUT_LIB="$LIB"   # this checkout wins over a stale path left in an older config file
+export DOCUMENTARY_LIB="$LIB"   # this checkout wins over a stale path left in an older config file
 
 MODE=""; COMPONENTS=""; TARGET="auto"; TARGET_EXPLICIT=0; SKILLS_DIR=""; SKILLS_DIR_EXPLICIT=0; PROJECT_DIR=""
 COPY=0; YES=0; DRY=0
@@ -183,7 +183,7 @@ doctor() {
     ok "skills: $nskills/$nskills in ${complete[*]}"; L_SKILLS=1
   elif [ "$n" = "$t" ] && [ "$t" -gt 0 ]; then ok "skills: $n/$t in ${SKILLS_DIRS[*]}"; L_SKILLS=1
   else for m in "${misses[@]}"; do miss "$m"; done; bad "skills: $n/$t installed"; fi
-  [ -f "$PAPERCUT_CONFIG" ] && ok "config: $PAPERCUT_CONFIG (PAPERCUT_LIB=$PAPERCUT_LIB)" || miss "config file missing ($PAPERCUT_CONFIG)"
+  [ -f "$DOCUMENTARY_CONFIG" ] && ok "config: $DOCUMENTARY_CONFIG (DOCUMENTARY_LIB=$DOCUMENTARY_LIB)" || miss "config file missing ($DOCUMENTARY_CONFIG)"
   if command -v node >/dev/null 2>&1; then v="$(node -v | sed 's/^v//')"; if ver_ge "$v" 20; then ok "node $v"; else bad "node $v (need 20+)"; L_STD=0; fi; else miss "node (need 20+)"; L_STD=0; fi
   command -v npm >/dev/null 2>&1 && ok "npm" || { miss "npm"; L_STD=0; }
   command -v ffmpeg >/dev/null 2>&1 && ok "ffmpeg" || { miss "ffmpeg"; L_STD=0; }
@@ -194,8 +194,8 @@ doctor() {
     [ -f "$d/remotion-best-practices/SKILL.md" ] && remo_found=1
   done
   if [ $remo_found = 1 ]; then ok "remotion skills"; else miss "remotion skills (npx skills add remotion-dev/skills, see step_remotion)"; L_STD=0; fi
-  if "$PAPERCUT_PY" -c 'import numpy, PIL, soundfile' >/dev/null 2>&1; then ok "python tools: numpy + Pillow + soundfile ($PAPERCUT_PY)"; else miss "python tools (numpy + Pillow + soundfile)"; L_STD=0; fi
-  if papercut_find_chrome >/dev/null; then ok "Chrome or Chromium (sound effects and music render)"; else miss "Chrome/Chromium (only the SFX and music render needs it)"; fi
+  if "$DOCUMENTARY_PY" -c 'import numpy, PIL, soundfile' >/dev/null 2>&1; then ok "python tools: numpy + Pillow + soundfile ($DOCUMENTARY_PY)"; else miss "python tools (numpy + Pillow + soundfile)"; L_STD=0; fi
+  if documentary_find_chrome >/dev/null; then ok "Chrome or Chromium (sound effects and music render)"; else miss "Chrome/Chromium (only the SFX and music render needs it)"; fi
   if "$QWEN_TTS_PY" -c 'import qwen_tts' >/dev/null 2>&1; then
     ok "voice: qwen-tts importable ($QWEN_TTS_PY)"
     if ls -d "$HOME"/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-*-CustomVoice >/dev/null 2>&1; then ok "voice: CustomVoice model cached"; L_FULL=1; else miss "voice: no CustomVoice model in the Hugging Face cache"; fi
@@ -298,10 +298,10 @@ step_config() {
   say "config"
   run mkdir -p "$CFG_DIR"
   if [ "$DRY" = 0 ]; then
-    papercut_config_set PAPERCUT_HOME "$ROOT"
-    papercut_config_set PAPERCUT_LIB "$LIB"
+    documentary_config_set DOCUMENTARY_HOME "$ROOT"
+    documentary_config_set DOCUMENTARY_LIB "$LIB"
   fi
-  ok "$PAPERCUT_CONFIG"
+  ok "$DOCUMENTARY_CONFIG"
 }
 
 # The scene-builder subagent, one file per (format, folder) job from the harness table.
@@ -367,7 +367,7 @@ step_deps() {
   command -v npm >/dev/null 2>&1 && ok "npm" || { bad "npm not found (ships with node)"; miss_any=1; }
   command -v ffmpeg >/dev/null 2>&1 && ok "ffmpeg" || { bad "ffmpeg not found: 'brew install ffmpeg' or 'apt install ffmpeg'"; miss_any=1; }
   command -v rsync >/dev/null 2>&1 && ok "rsync" || { bad "rsync not found (the kit sync uses it): 'brew install rsync' or 'apt install rsync'"; miss_any=1; }
-  if papercut_find_chrome >/dev/null; then
+  if documentary_find_chrome >/dev/null; then
     ok "Chrome or Chromium (sound effects and music render)"
   else miss "Chrome/Chromium not found: only the SFX and music render needs it (set CHROME_PATH or install Chrome); video renders do not"; fi
   command -v python3 >/dev/null 2>&1 && ok "python3" || { bad "python3 not found"; miss_any=1; }
@@ -399,8 +399,8 @@ step_pytools() {
     run python3 -m venv "$V" || { rm -rf "$V"; note_fail pytools "could not create a venv (on Debian/Ubuntu: apt install python3-venv, then rerun with --mode custom --components pytools,verify)"; return 1; }
   fi
   run "$V/bin/python" -m pip install -q -U pip numpy pillow soundfile || { note_fail pytools "pip install failed"; return 1; }
-  [ "$DRY" = 1 ] || papercut_config_set PAPERCUT_PY "$V/bin/python"
-  ok "PAPERCUT_PY=$V/bin/python"
+  [ "$DRY" = 1 ] || documentary_config_set DOCUMENTARY_PY "$V/bin/python"
+  ok "DOCUMENTARY_PY=$V/bin/python"
 }
 
 step_tts() {

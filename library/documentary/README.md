@@ -13,7 +13,7 @@ Remotion owns the editorial timeline, captions, narration/music, scene schedulin
 
 Place licensed media under public/assets. Update episode.json and public/asset-manifest.json. Validate with:
 
-    python3 "$PAPERCUT_LIB/documentary/tools/validate_episode.py" episode.json
+    python3 "$DOCUMENTARY_LIB/documentary/tools/validate_episode.py" episode.json
 
 Scene kinds: archival-image, archival-video, reconstruction, reenactment, artifact, map and graphic. For every asset record provenance, source URL/catalogue ID, represented date, rights statement and licence/permission reference.
 
@@ -21,10 +21,18 @@ Scene kinds: archival-image, archival-video, reconstruction, reenactment, artifa
 
 The helper tools/render_blender.py configures a prepared Blender project for a documentary render:
 
-    blender -b prepared_scene.blend --python "$PAPERCUT_LIB/documentary/tools/render_blender.py" -- --output public/assets/scene.mp4 --width 1920 --height 1080 --fps 30 --samples 64
+    blender -b prepared_scene.blend --python "$DOCUMENTARY_LIB/documentary/tools/render_blender.py" -- --output public/assets/scene.mp4 --width 1920 --height 1080 --fps 30 --samples 64
 
 The helper configures output; it does not create historically accurate models. Geometry, materials, lighting, clothing, architecture and camera placement must be based on research and checked for anachronisms.
 
 Use restrained pushes, pull-backs, pans and static evidence holds. Film grain, vignette and colour treatment must not hide inscriptions, source details or captions. Avoid paper edges, cut-out props, collage, taped banners and stop-motion paper boil.
 
 All animation must be deterministic and frame-driven. Use OffthreadVideo for video and Img for stills. Preserve media aspect ratio and avoid remote URLs at render time.
+
+## Narration and captions
+
+The scene engine expects a voiceover path and word-level captions in the episode manifest. Generate line WAV files and timing_narrator.js in the sibling narration folder, then run from the documentary project:
+
+    python3 "$DOCUMENTARY_LIB/documentary/tools/build_audio.py" --narration ../narration
+
+The builder joins the line WAVs, places each word caption on the episode timeline, checks that the soundtrack fits durationInFrames, writes public/vo/voiceover.wav and public/vo/captions.json, and links the audio file in episode.json. Music and effects may be set as audio.music and audio.effects; both are optional.

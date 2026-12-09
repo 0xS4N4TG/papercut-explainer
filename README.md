@@ -41,7 +41,7 @@ For rendering and self-test run ./install.sh --mode standard --yes. For optional
 
 ## Create an episode
 
-    export PAPERCUT_LIB="$PWD/library"
+    export DOCUMENTARY_LIB="$PWD/library"
     ./library/documentary/new_episode.sh ~/documentaries 01-example ExampleDoc example
     cd ~/documentaries/episodes/01-example/documentary
     npm install
@@ -49,7 +49,7 @@ For rendering and self-test run ./install.sh --mode standard --yes. For optional
 
 Add licensed media under public/assets, update public/asset-manifest.json and scene records in episode.json, then validate with:
 
-    python3 "$PAPERCUT_LIB/documentary/tools/validate_episode.py" episode.json
+    python3 "$DOCUMENTARY_LIB/documentary/tools/validate_episode.py" episode.json
 
 See library/documentary/README.md and library/documentary/AGENT_BRIEF.md.
 
@@ -77,3 +77,11 @@ The repository supplies workflow, compositing components and production scaffold
 
 ## Upstream and license
 Derived from https://github.com/0xS4N4TG/papercut-explainer. Preserve the upstream copyright and MIT terms in LICENSE.
+
+## Narration and soundtrack
+
+Write narration lines to the sibling narration folder's script.json as objects with unique id and text fields. Generate line WAVs and timing_narrator.js using the shared voice pipeline, or create a silent test voice with python3 "$DOCUMENTARY_LIB/tools/placeholder_vo.py" from the narration directory. From the documentary project, assemble the narration WAV and word-level captions:
+
+    python3 "$DOCUMENTARY_LIB/documentary/tools/build_audio.py" --narration ../narration
+
+The audio builder checks that the narration fits the episode duration, writes public/vo/voiceover.wav and public/vo/captions.json, and updates episode.json. Music and effects tracks can be rendered separately and referenced through audio.music and audio.effects.

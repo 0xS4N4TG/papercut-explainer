@@ -14,7 +14,7 @@ This repository creates research-first documentary videos. Read the matching Age
 | documentary-qa | Historical, rights, visual and technical audit |
 | documentary-setup | Installation and diagnostics |
 
-The active visual system lives in library/documentary. Shared audio, voice and render utilities remain under library/audio, library/voice and library/tools. PAPERCUT_LIB is retained as a compatibility variable pointing to library/.
+The active visual system lives in library/documentary. Shared audio, voice and render utilities remain under library/audio, library/voice and library/tools. Use DOCUMENTARY_LIB as the canonical path to library/. PAPERCUT_LIB is exported only as a backwards-compatible alias for shared legacy utilities.
 
 The scene subagent is agents/documentary-scene.md. It may edit only files assigned by the lead agent.
 
