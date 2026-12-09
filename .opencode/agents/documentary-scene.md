@@ -1,0 +1,1 @@
+../../agents/opencode/documentary-scene.md

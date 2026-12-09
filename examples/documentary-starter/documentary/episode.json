@@ -1,0 +1,10 @@
+{
+  "comp":"DocumentaryStarter",
+  "width":1920,
+  "height":1080,
+  "fps":30,
+  "durationInFrames":150,
+  "scenes":[
+    {"id":"S01Opening","from":0,"durationInFrames":150,"kind":"graphic","provenance":"illustration","title":"THE LOST PORT","subtitle":"What can the evidence really tell us?","sourceLabel":"ILLUSTRATIVE VISUALIZATION","camera":{"move":"push-in","intensity":0.4}}
+  ]
+}

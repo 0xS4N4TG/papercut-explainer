@@ -1,8 +1,32 @@
 {
-  "comp":"HistoricalDocumentary","width":1920,"height":1080,"fps":30,"durationInFrames":240,
-  "audio":{"voiceover":"","music":""},
-  "scenes":[
-    {"id":"S01Opening","from":0,"durationInFrames":150,"kind":"graphic","provenance":"illustration","title":"A DOCUMENTARY TITLE","subtitle":"Replace this card with a researched historical question","sourceLabel":"ILLUSTRATIVE VISUALIZATION","camera":{"move":"push-in","intensity":0.45}},
-    {"id":"S02Context","from":150,"durationInFrames":90,"kind":"graphic","provenance":"illustration","title":"Evidence goes here","subtitle":"Add sourced visuals and chronology","sourceLabel":"ILLUSTRATIVE VISUALIZATION","camera":{"move":"static","intensity":1}}
+  "comp": "HistoricalDocumentary",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationInFrames": 240,
+  "audio": {"voiceover": "", "music": ""},
+  "scenes": [
+    {
+      "id": "S01Opening",
+      "from": 0,
+      "durationInFrames": 150,
+      "kind": "graphic",
+      "provenance": "illustration",
+      "title": "A DOCUMENTARY TITLE",
+      "subtitle": "Replace this card with a researched historical question",
+      "sourceLabel": "ILLUSTRATIVE VISUALIZATION",
+      "camera": {"move": "push-in", "intensity": 0.45}
+    },
+    {
+      "id": "S02Context",
+      "from": 150,
+      "durationInFrames": 90,
+      "kind": "graphic",
+      "provenance": "illustration",
+      "title": "Evidence goes here",
+      "subtitle": "Add sourced visuals and chronology",
+      "sourceLabel": "ILLUSTRATIVE VISUALIZATION",
+      "camera": {"move": "static", "intensity": 1}
+    }
   ]
 }
