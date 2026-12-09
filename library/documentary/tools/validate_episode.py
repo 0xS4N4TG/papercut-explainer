@@ -1,93 +1,224 @@
 #!/usr/bin/env python3
-"""Validate scene timing, media paths and provenance/rights records."""
-from pathlib import Path
-import json, sys
+"""Validate documentary timing, media paths, provenance, rights and audio references."""
+from __future__ import annotations
 
-def fail(message):
+import json
+import math
+import re
+import sys
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+
+VALID_KINDS = {
+    "archival-image", "archival-video", "reconstruction",
+    "reenactment", "artifact", "map", "graphic",
+}
+VALID_PROVENANCE = {"archival", "reconstruction", "reenactment", "illustration"}
+PLACEHOLDER_RIGHTS = {"todo", "tbd", "replace", "replace me", "unknown rights"}
+
+
+def fail(message: str) -> None:
     print("[error] " + message, file=sys.stderr)
     raise SystemExit(1)
 
-path = Path(sys.argv[1] if len(sys.argv) > 1 else "episode.json").resolve()
-if not path.is_file():
-    fail("episode file not found: " + str(path))
-episode = json.loads(path.read_text(encoding="utf-8"))
-project = path.parent
-fps = episode.get("fps", 30)
-width, height = episode.get("width", 1920), episode.get("height", 1080)
-if not isinstance(fps, int) or fps <= 0:
-    fail("fps must be a positive integer")
-if not all(isinstance(v, int) and v > 0 for v in (width, height)):
-    fail("width and height must be positive integers")
 
-scenes = episode.get("scenes")
-if not isinstance(scenes, list) or not scenes:
-    fail("scenes must be a non-empty array")
-valid_kinds = {"archival-image", "archival-video", "reconstruction", "reenactment", "artifact", "map", "graphic"}
-valid_provenance = {"archival", "reconstruction", "reenactment", "illustration"}
-seen_ids, end_frame, used_assets = set(), 0, set()
+def load_json(path: Path, label: str) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        fail(label + " not found: " + str(path))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        fail("could not read " + label + ": " + str(exc))
 
-manifest_path = project / "public" / "asset-manifest.json"
-manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {"assets": []}
-asset_records = manifest.get("assets", [])
-by_path = {}
-for record in asset_records:
-    asset_path = record.get("path")
-    if not record.get("id") or not asset_path:
-        fail("each asset manifest record requires id and path")
-    if asset_path in by_path:
-        fail("duplicate asset path in manifest: " + asset_path)
-    by_path[asset_path] = record
-    for field in ("creator", "title", "representedDate", "rights"):
-        if not record.get(field):
-            fail("asset " + record["id"] + " is missing " + field)
-    if str(record.get("rights", "")).lower().startswith("replace"):
-        fail("asset " + record["id"] + " still has placeholder rights")
-    if record.get("provenance") == "archival" and not (record.get("sourceUrl") or record.get("archiveId")):
-        fail("archival asset " + record["id"] + " needs sourceUrl or archiveId")
 
-for index, scene in enumerate(scenes):
-    sid = scene.get("id", "scene-" + str(index))
-    if not scene.get("id") or sid in seen_ids:
-        fail(sid + ": missing or duplicate scene id")
-    seen_ids.add(sid)
-    if scene.get("kind") not in valid_kinds:
-        fail(sid + ": unsupported scene kind")
-    if scene.get("provenance") not in valid_provenance:
-        fail(sid + ": missing/invalid provenance")
-    start, duration = scene.get("from"), scene.get("durationInFrames")
-    if not isinstance(start, int) or start < 0 or not isinstance(duration, int) or duration <= 0:
-        fail(sid + ": invalid frame range")
-    if start < end_frame:
-        fail(sid + ": overlaps previous scene")
-    end_frame = start + duration
+def is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
 
-    asset = scene.get("asset")
-    media_kinds = {"archival-image", "archival-video", "reconstruction", "reenactment", "artifact"}
-    if scene.get("kind") in {"archival-image", "archival-video"} and not asset:
-        fail(sid + ": archival media requires an asset path")
-    if asset:
-        public_dir = (project / "public").resolve()
-        target = (public_dir / asset).resolve()
-        if not target.is_relative_to(public_dir):
-            fail(sid + ": asset path escapes public/")
-        if not target.is_file():
-            fail(sid + ": missing asset " + asset)
-        if asset not in by_path:
-            fail(sid + ": asset is missing from public/asset-manifest.json: " + asset)
-        record = by_path[asset]
-        if record.get("provenance") != scene.get("provenance"):
-            fail(sid + ": scene provenance does not match asset manifest")
-        used_assets.add(asset)
-    if scene.get("kind") in {"reconstruction", "reenactment"} and scene.get("provenance") == "archival":
-        fail(sid + ": reconstruction/reenactment cannot be labelled archival")
-    if scene.get("provenance") == "reenactment" and "DRAMATIZED" not in scene.get("sourceLabel", "").upper():
-        print("[warn] " + sid + ": add an explicit DRAMATIZED REENACTMENT sourceLabel")
 
-expected_duration = episode.get("durationInFrames", end_frame)
-if not isinstance(expected_duration, int) or expected_duration < end_frame:
-    fail("durationInFrames is shorter than the final scene")
+def relative_media_path(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        fail(label + " must be a non-empty relative path")
+    normalized = value.replace("\\", "/")
+    path = PurePosixPath(normalized)
+    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+        fail(label + " must stay inside public/: " + value)
+    if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", normalized):
+        fail(label + " must be a local public/ path, not a URL: " + value)
+    return normalized
 
-unused = set(by_path) - used_assets
-for item in sorted(unused):
-    print("[warn] manifest asset is not used by a scene: " + item)
-print("[ok] " + str(len(scenes)) + " scenes, " + str(width) + "x" + str(height) + ", " + str(fps) + " fps, " + str(end_frame) + " frames")
+
+def check_public_file(project: Path, value: Any, label: str) -> str:
+    relative = relative_media_path(value, label)
+    public_dir = (project / "public").resolve()
+    target = (public_dir / relative).resolve()
+    if not target.is_relative_to(public_dir):
+        fail(label + " escapes public/: " + relative)
+    if not target.is_file():
+        fail(label + " file does not exist: " + relative)
+    return relative
+
+
+def valid_coordinate_pair(value: Any, label: str) -> None:
+    if not isinstance(value, list) or len(value) != 2:
+        fail(label + " must be a [x, y] pair")
+    x, y = value
+    if (not isinstance(x, (int, float)) or isinstance(x, bool)
+            or not isinstance(y, (int, float)) or isinstance(y, bool)
+            or not math.isfinite(x) or not math.isfinite(y)):
+        fail(label + " coordinates must be finite numbers")
+    if not (0 <= x <= 1000 and 0 <= y <= 562.5):
+        fail(label + " coordinates must fit the 1000 x 562.5 map viewBox")
+
+
+def validate(path: Path) -> None:
+    path = path.resolve()
+    if not path.is_file():
+        fail("episode file not found: " + str(path))
+    episode = load_json(path, "episode manifest")
+    if not isinstance(episode, dict):
+        fail("episode manifest must be a JSON object")
+
+    project = path.parent
+    fps = episode.get("fps", 30)
+    width, height = episode.get("width", 1920), episode.get("height", 1080)
+    if not is_int(fps) or fps <= 0:
+        fail("fps must be a positive integer")
+    if not is_int(width) or width <= 0 or not is_int(height) or height <= 0:
+        fail("width and height must be positive integers")
+    if not isinstance(episode.get("comp"), str) or not episode["comp"].strip():
+        fail("comp must be a non-empty Remotion composition id")
+
+    scenes = episode.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        fail("scenes must be a non-empty array")
+
+    manifest_path = project / "public" / "asset-manifest.json"
+    manifest = load_json(manifest_path, "asset manifest") if manifest_path.exists() else {"assets": []}
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("assets", []), list):
+        fail("asset-manifest.json must contain an assets array")
+
+    by_path: dict[str, dict[str, Any]] = {}
+    seen_asset_ids: set[str] = set()
+    for record in manifest.get("assets", []):
+        if not isinstance(record, dict):
+            fail("each asset manifest entry must be an object")
+        asset_id = record.get("id")
+        if not isinstance(asset_id, str) or not asset_id.strip():
+            fail("each asset manifest record requires a non-empty id")
+        if asset_id in seen_asset_ids:
+            fail("duplicate asset id in manifest: " + asset_id)
+        seen_asset_ids.add(asset_id)
+
+        asset_path = relative_media_path(record.get("path"), "manifest asset path")
+        if asset_path in by_path:
+            fail("duplicate asset path in manifest: " + asset_path)
+        if record.get("provenance") not in VALID_PROVENANCE:
+            fail("asset " + asset_id + " has missing/invalid provenance")
+        by_path[asset_path] = record
+
+        for field in ("creator", "title", "representedDate", "rights"):
+            value = record.get(field)
+            if not isinstance(value, str) or not value.strip():
+                fail("asset " + asset_id + " is missing " + field)
+        rights = record["rights"].strip().lower()
+        if rights in PLACEHOLDER_RIGHTS or rights.startswith("replace "):
+            fail("asset " + asset_id + " still has placeholder rights")
+        if record.get("provenance") == "archival" and not (
+            record.get("sourceUrl") or record.get("archiveId")
+        ):
+            fail("archival asset " + asset_id + " needs sourceUrl or archiveId")
+
+    seen_ids: set[str] = set()
+    end_frame = 0
+    used_assets: set[str] = set()
+
+    for index, scene in enumerate(scenes):
+        if not isinstance(scene, dict):
+            fail("scene at index " + str(index) + " must be an object")
+        sid = scene.get("id")
+        if not isinstance(sid, str) or not sid.strip() or sid in seen_ids:
+            fail("scene at index " + str(index) + " has a missing or duplicate id")
+        seen_ids.add(sid)
+
+        kind = scene.get("kind")
+        provenance = scene.get("provenance")
+        if kind not in VALID_KINDS:
+            fail(sid + ": unsupported kind")
+        if provenance not in VALID_PROVENANCE:
+            fail(sid + ": missing/invalid provenance")
+
+        start, duration = scene.get("from"), scene.get("durationInFrames")
+        if not is_int(start) or start < 0 or not is_int(duration) or duration <= 0:
+            fail(sid + ": invalid frame range")
+        if start < end_frame:
+            fail(sid + ": overlaps the previous scene")
+        end_frame = start + duration
+
+        if kind in {"archival-image", "archival-video"} and provenance != "archival":
+            fail(sid + ": archival media must use archival provenance")
+        if kind == "reconstruction" and provenance != "reconstruction":
+            fail(sid + ": reconstruction scenes must use reconstruction provenance")
+        if kind == "reenactment" and provenance != "reenactment":
+            fail(sid + ": reenactment scenes must use reenactment provenance")
+
+        asset = scene.get("asset")
+        if kind in {"archival-image", "archival-video"} and not asset:
+            fail(sid + ": archival media requires an asset path")
+        if asset:
+            relative = check_public_file(project, asset, sid + " asset")
+            if relative not in by_path:
+                fail(sid + ": asset is missing from public/asset-manifest.json: " + relative)
+            if by_path[relative].get("provenance") != provenance:
+                fail(sid + ": scene provenance does not match asset manifest")
+            used_assets.add(relative)
+
+        if kind == "map":
+            route = scene.get("route")
+            if not isinstance(route, dict):
+                fail(sid + ": map scene requires a route object")
+            d = route.get("path")
+            if not isinstance(d, str) or not d.strip() or not re.fullmatch(
+                r"[MmLlHhVvCcSsQqTtAaZz0-9eE,. +\-]+", d
+            ):
+                fail(sid + ": route.path must be a valid SVG path-data string")
+            valid_coordinate_pair(route.get("start"), sid + " route.start")
+            valid_coordinate_pair(route.get("end"), sid + " route.end")
+
+        camera = scene.get("camera", {})
+        if camera is not None:
+            if not isinstance(camera, dict):
+                fail(sid + ": camera must be an object")
+            intensity = camera.get("intensity", 1)
+            if (not isinstance(intensity, (int, float)) or isinstance(intensity, bool)
+                    or not math.isfinite(intensity) or not 0 <= intensity <= 2):
+                fail(sid + ": camera.intensity must be between 0 and 2")
+
+        if provenance == "reenactment" and "DRAMATIZED" not in str(
+            scene.get("sourceLabel", "")
+        ).upper():
+            print("[warn] " + sid + ": add an explicit DRAMATIZED REENACTMENT sourceLabel")
+
+    duration = episode.get("durationInFrames", end_frame)
+    if not is_int(duration) or duration < end_frame:
+        fail("durationInFrames must be an integer at least as long as the final scene")
+
+    audio = episode.get("audio", {})
+    if not isinstance(audio, dict):
+        fail("audio must be an object")
+    for field in ("voiceover", "music", "effects"):
+        value = audio.get(field)
+        if value:
+            check_public_file(project, value, "audio." + field)
+
+    for unused in sorted(set(by_path) - used_assets):
+        print("[warn] manifest asset is not used by a scene: " + unused)
+
+    print(
+        "[ok] " + str(len(scenes)) + " scenes, " + str(width) + "x" + str(height)
+        + ", " + str(fps) + " fps, " + str(end_frame) + " frames"
+    )
+
+
+if __name__ == "__main__":
+    validate(Path(sys.argv[1] if len(sys.argv) > 1 else "episode.json"))

@@ -4,7 +4,13 @@
   "height": 1080,
   "fps": 30,
   "durationInFrames": 240,
-  "audio": {"voiceover": "", "music": ""},
+  "audio": {
+    "voiceover": "",
+    "music": "",
+    "effects": "",
+    "musicVolume": 0.22,
+    "effectsVolume": 0.75
+  },
   "scenes": [
     {
       "id": "S01Opening",
