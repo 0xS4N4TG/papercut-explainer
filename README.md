@@ -13,9 +13,27 @@ This repo is two things that work together:
 
 You describe the video ("explain this repo in 25 seconds"). The skills research it, write a script on a fixed spoken spine, plan every camera move and cut, make or fake the voiceover, and build the scenes in Remotion. You review stills and the final cut.
 
+## Hybrid Cinematic Narrative Film
+
+This repo's main project is the fiction film **Sepuluh Musim Setelah Hujan**
+(Damar and Kirana, Taman Baca Jendela Kecil). Its visual identity is Hybrid
+Cinematic Narrative Film: instead of one visual style for the whole film,
+techniques are combined per narrative need — realistic cinematic scenes 55%,
+cinematic close-ups 20%, 2.5D parallax 10%, motion graphics and timeline 10%,
+cinematic transitions 5%. Format 16:9, 1920×1080, 30 FPS; adult male narrator,
+about 150–160 words per minute. The script is Prologue + 12 sections +
+Epilogue, 11,137 words of narration, about 70–74 minutes. Character and
+place references are fixed so faces and locations stay consistent across all
+ten seasons, and because the story is fiction, no visual is labelled as real
+historical archive material. See
+[docs/concepts/hybrid-cinematic-narrative-film.md](docs/concepts/hybrid-cinematic-narrative-film.md)
+and the story plan in
+[docs/concepts/sepuluh-musim-setelah-hujan-plan.md](docs/concepts/sepuluh-musim-setelah-hujan-plan.md).
+No video has been rendered yet — both documents are a plan.
+
 ## Contents
 
-[What is in the box](#what-is-in-the-box) · [Install](#install) · [Use it](#use-it) · [Examples](#examples) · [How the workflow runs](#how-the-workflow-runs) · [Voice](#voice) · [Customising](#customising) · [Requirements](#requirements) · [Cost](#cost) · [Troubleshooting](#troubleshooting) · [Limits](#limits) · [Star history](#star-history) · [Licence](#licence)
+[Hybrid Cinematic Narrative Film](#hybrid-cinematic-narrative-film) · [What is in the box](#what-is-in-the-box) · [Install](#install) · [Use it](#use-it) · [Examples](#examples) · [How the workflow runs](#how-the-workflow-runs) · [Voice](#voice) · [Customising](#customising) · [Requirements](#requirements) · [Cost](#cost) · [Troubleshooting](#troubleshooting) · [Limits](#limits) · [Star history](#star-history) · [Licence](#licence)
 
 ## What is in the box
 
