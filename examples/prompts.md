@@ -146,6 +146,17 @@ QA the reel
 - Checks them against the style checklist and the storyboard: paper look, banner rules, the HOOK block on screen, a camera move in every scene, humour pass, bottom 20% clear.
 - Fixes go back to `papercut-build`, at most two rounds per scene. The last step is a delivery summary that names what is still placeholder (voice, music, SFX, assets).
 
+## 9. Publish (optional)
+
+```
+Post it to TikTok and Shorts
+Schedule the reel for tomorrow 6 pm on Instagram
+```
+
+- Loads `papercut-publish`. Needs an Upload-Post API key in `UPLOAD_POST_API_KEY` and the profile name in `UPLOAD_POST_USER`; without them it says so and stops.
+- Drafts the caption from the caption plan in `research/facts.md` and the HOOK block's SAY line, writes it to `papercut/post.txt` and shows a `publish.py --dry-run`. Nothing is sent until you say yes.
+- Posts the master from `out/`, labelled as AI-generated, and prints each platform's link. Re-running the same command never posts twice.
+
 ## Maintenance
 
 **Re-voice with a different speaker**

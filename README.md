@@ -8,7 +8,7 @@ Make short vertical explainer reels that look like layered construction paper, w
 
 This repo is two things that work together:
 
-- **Nine agent skills** (the open `SKILL.md` format, so they load in most coding agents; see [Works with](#works-with)) that run the whole pipeline: strategy, hook, script, storyboard, voice, build, QA, and an installer. Ask for a reel, or run one stage on its own.
+- **Ten agent skills** (the open `SKILL.md` format, so they load in most coding agents; see [Works with](#works-with)) that run the whole pipeline: strategy, hook, script, storyboard, voice, build, QA, an optional publish step, and an installer. Ask for a reel, or run one stage on its own.
 - **A Remotion library** the skills build on: a paper-cut component kit, 24 backdrops, 17 camera moves, 10 scene transitions, film-look layers, 79 sound effects and 8 music beds, plus the scripts that tie them into an episode.
 
 You describe the video ("explain this repo in 25 seconds"). The skills research it, write a script on a fixed spoken spine, plan every camera move and cut, make or fake the voiceover, and build the scenes in Remotion. You review stills and the final cut.
@@ -21,7 +21,7 @@ You describe the video ("explain this repo in 25 seconds"). The skills research 
 
 | | |
 |---|---|
-| Skills | `papercut-explainer` (router), `papercut-setup`, `papercut-strategy`, `papercut-hook`, `papercut-script`, `papercut-storyboard`, `papercut-voice`, `papercut-build`, `papercut-qa` |
+| Skills | `papercut-explainer` (router), `papercut-setup`, `papercut-strategy`, `papercut-hook`, `papercut-script`, `papercut-storyboard`, `papercut-voice`, `papercut-build`, `papercut-qa`, `papercut-publish` (optional) |
 | Subagent | `papercut-scene`, a scene builder with only file and shell tools, so parallel scene agents start small |
 | Backdrops | 24 paper-diorama sets at 1080×1920 with measured floor lines ([sheet](docs/img/backdrops.jpg)) |
 | Camera | `OrbitCamera` + `Depth`, `SnapZoom`, `Crane`, `CrabTrack`, `DollyZoom`, `RackFocus`, `ForegroundPass`, `PullBack`, `FreezeFrame`, `PovMask`, `TimeRamp`, `DutchTilt`, `TiltShift`, `FocusPulse`, `FocusHunt`, `Handheld`, `CameraPush` |
@@ -46,7 +46,7 @@ You need Node 20+, npm, ffmpeg, rsync and Python 3. Any coding agent in [Works w
 npx skills add 0xS4N4TG/papercut-explainer
 ```
 
-This installs the nine skills into your agents' skill folders (the CLI supports about 80 agents). It does not fetch the Remotion library or the scripts. Open your agent and say "set up papercut-explainer": `papercut-setup` clones the repo, asks how much you want (Minimal, Standard, Full) and installs it. Add `-g` for a user-wide install, `--skill papercut-hook` to take one skill.
+This installs the ten skills into your agents' skill folders (the CLI supports about 80 agents). It does not fetch the Remotion library or the scripts. Open your agent and say "set up papercut-explainer": `papercut-setup` clones the repo, asks how much you want (Minimal, Standard, Full) and installs it. Add `-g` for a user-wide install, `--skill papercut-hook` to take one skill.
 
 **With git** (everything, including the library):
 
@@ -147,6 +147,7 @@ You can also call one stage directly:
 | "set up the voice", "re-voice with another speaker" | `papercut-voice` | `narration/voice/`, `public/vo/captions.json`, `src/plan.json` |
 | "scaffold the episode", "build scenes S03 to S06", "render it" | `papercut-build` | the project, `episode.json`, scenes, SFX cues, audio, `out/<name>.mp4` |
 | "QA the reel", "check the stills" | `papercut-qa` | contact sheets, a pass/fail checklist, fixes |
+| "publish this reel", "post it to TikTok and Shorts" (optional) | `papercut-publish` | `post.txt` (the caption, shown before anything is sent), the post via [Upload-Post](https://www.upload-post.com), `out/published.jsonl` |
 
 Run modes the router offers at the start: full reel, script only, storyboard from a script you already have, style prompt for another tool (Sora, Runway, an image model), or fix one scene.
 
@@ -159,6 +160,7 @@ More prompts, with what each one loads and writes: [`examples/prompts.md`](examp
 | Strategy, hook, script, storyboard, style prompts | yes | yes | yes |
 | Scaffold, build scenes, SFX and music, stills QA, render to mp4 | no | yes, placeholder voice | yes |
 | Voiceover from text, word-timed captions from real audio | no | placeholder timing only | yes |
+| Publish the mp4 (optional, needs an Upload-Post API key) | no | yes | yes |
 
 If a stage needs more than you installed, the skill says so in one line and hands over to `papercut-setup` rather than improvising.
 
@@ -208,6 +210,9 @@ npx remotion studio                            # scrub it
      │
      ▼
  papercut-qa ────────► stills + checklist, then fixes
+     │
+     ▼
+ papercut-publish ───► the post        optional, only when asked: caption shown first, then posted
 ```
 
 

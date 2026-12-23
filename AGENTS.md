@@ -1,6 +1,6 @@
 # papercut-explainer: notes for coding agents
 
-This repo makes short vertical explainer reels that look like layered construction paper. It is nine Agent Skills plus a
+This repo makes short vertical explainer reels that look like layered construction paper. It is ten Agent Skills plus a
 Remotion library. If your harness loads skills from `.agents/skills` or `skills/` (most do), they are already available here.
 If it does not, read the matching `skills/<name>/SKILL.md` yourself when a request fits its description.
 
@@ -14,6 +14,7 @@ If it does not, read the matching `skills/<name>/SKILL.md` yourself when a reque
 | `papercut-voice` | voice the reel and time it to the picture |
 | `papercut-build` | build and render the episode from a storyboard with the library |
 | `papercut-qa` | check stills and the cut against the style and the storyboard |
+| `papercut-publish` | post the finished mp4 (optional, Upload-Post API key; only when asked, after showing the post) |
 | `papercut-setup` | install or repair this repo's setup (`./install.sh --doctor` first) |
 
 - Library path: `$PAPERCUT_LIB`, else `PAPERCUT_LIB=` in `~/.config/papercut-explainer/config.env`, else `./library` here.

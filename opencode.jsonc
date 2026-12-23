@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // Lets opencode opened in this checkout discover the nine papercut skills
+  // Lets opencode opened in this checkout discover the ten papercut skills
   // directly from ./skills (each skills/<id>/SKILL.md), with no install step.
   // The scene-builder subagent is registered via .opencode/agents (symlinked).
   "skills": ["./skills"]
